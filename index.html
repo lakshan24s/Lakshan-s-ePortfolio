@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lakshan's e-Portfolio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --navy:#2B3A5C;
+    --navy-dark:#1E2A45;
+    --navy-soft:#4F5F82;
+    --bg:#F3F4F7;
+    --card:#FFFFFF;
+    --text:#1E2A45;
+    --text-soft:#6B7280;
+    --line:#E7E9EF;
+    --gold:#C79A56;
+    --font-display:'Manrope', sans-serif;
+    --font-body:'DM Sans', sans-serif;
+    --radius:24px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--text);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%;display:block;}
+  p{margin:0;}
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    max-width:1240px;
+    margin:0 auto;
+    padding:26px 6vw 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .brand{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:16px;
+    letter-spacing:.02em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand .dot{ width:10px;height:10px;border-radius:50%;background:var(--navy); }
+  .brand span.sub{ font-family:var(--font-body); font-weight:400; font-size:12px; color:var(--text-soft); }
+
+  .tabbar{
+    display:flex;
+    gap:4px;
+    background:var(--card);
+    padding:6px;
+    border-radius:999px;
+    box-shadow:0 6px 20px rgba(30,42,69,0.08);
+  }
+  .tab{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:13px;
+    padding:10px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    color:var(--text-soft);
+    white-space:nowrap;
+    transition:background .2s ease, color .2s ease;
+  }
+  .tab:hover{ color:var(--navy); }
+  .tab.active{ background:var(--navy); color:#fff; }
+
+  /* ---------- layout ---------- */
+  main{ max-width:1240px; margin:0 auto; padding:34px 6vw 110px; }
+  section.view{ display:none; }
+  section.view.active{ display:block; animation:fade .4s ease; }
+  @keyframes fade{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+  .kicker{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:11.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:10px;
+  }
+  h2.title{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(26px,3.6vw,40px);
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+    color:var(--navy-dark);
+  }
+  .lede{ color:var(--text-soft); max-width:620px; font-size:15px; line-height:1.65; margin:0 0 34px; }
+
+  .pill{
+    display:inline-block;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:.04em;
+    padding:6px 13px;
+    border-radius:999px;
+    background:rgba(43,58,92,0.08);
+    color:var(--navy);
+  }
+  .pill.light{ background:rgba(255,255,255,0.16); color:#fff; }
+
+  .num-badge{
+    width:38px;height:38px;
+    min-width:38px;
+    border-radius:50%;
+    background:var(--navy);
+    color:#fff;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .num-badge.outline{ background:#fff; color:var(--navy); border:2px solid var(--navy); }
+
+  /* ---------- HOME · EDITORIAL HERO ---------- */
+  .port-hero{ padding:8px 0 0; margin-bottom:56px; }
+  .ph-tagrow{ display:flex; justify-content:flex-end; margin-bottom:18px; }
+  .ph-tag{ font-family:var(--font-display); font-weight:700; font-size:11px; letter-spacing:.14em; color:var(--text-soft); }
+  .ph-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:50px; align-items:center; }
+  @media (max-width:820px){ .ph-grid{ grid-template-columns:1fr; gap:34px; } .ph-tagrow{ justify-content:flex-start; } }
+  .ph-italic{ font-family:var(--font-display); font-style:italic; font-weight:500; font-size:clamp(22px,3vw,30px); color:var(--navy-soft); margin-bottom:2px; }
+  .ph-huge{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(46px,8vw,92px);
+    line-height:0.94;
+    letter-spacing:-0.01em;
+    color:var(--navy-dark);
+    margin:0 0 22px;
+  }
+  .ph-rule{ width:100%; max-width:420px; height:1px; background:var(--line); margin-bottom:22px; }
+  .ph-sub{ font-size:15px; color:var(--text-soft); line-height:1.75; max-width:440px; margin-bottom:26px; }
+  .ph-sign{ font-family:var(--font-display); font-style:italic; font-weight:600; font-size:22px; color:var(--navy); }
+  .ph-photo-wrap{ position:relative; }
+  .ph-blob{
+    position:absolute;
+    top:6%; right:-8%;
+    width:78%; height:88%;
+    border-radius:50%;
+    background:linear-gradient(150deg, var(--navy) 0%, var(--navy-dark) 100%);
+    z-index:0;
+  }
+  .ph-photo{
+    position:relative; z-index:1;
+    width:88%;
+    aspect-ratio:4/5;
+    object-fit:cover;
+    border-radius:18px;
+    box-shadow:0 20px 50px rgba(30,42,69,0.22);
+  }
+  .ph-badge{
+    position:absolute; z-index:2;
+    bottom:-6px; right:2%;
+    width:104px; height:104px;
+    animation:spin 16s linear infinite;
+  }
+  .ph-badge svg{ width:100%; height:100%; }
+  .ph-badge text{ font-family:var(--font-display); font-weight:700; text-transform:uppercase; }
+  .ph-badge-star{
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    animation:spin-rev 16s linear infinite;
+    color:var(--gold); font-size:20px;
+  }
+  @keyframes spin{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  @keyframes spin-rev{ from{transform:translate(-50%,-50%) rotate(0deg);} to{transform:translate(-50%,-50%) rotate(-360deg);} }
+
+  /* ---------- HOME · THE RECORD (dark work panel) ---------- */
+  .work-panel{
+    background:linear-gradient(150deg, var(--navy) 0%, var(--navy-dark) 100%);
+    border-radius:32px;
+    padding:38px 36px;
+    margin-bottom:44px;
+  }
+  .work-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:10px; }
+  .work-head h3{ font-family:var(--font-display); font-weight:800; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#fff; margin:0; }
+  .view-all{ font-family:var(--font-display); font-weight:600; font-size:12.5px; color:rgba(255,255,255,0.7); cursor:pointer; display:inline-flex; gap:6px; align-items:center; }
+  .view-all:hover{ color:#fff; }
+  .work-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  @media (max-width:820px){ .work-grid{ grid-template-columns:1fr; } }
+  .work-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:18px;
+    padding:16px;
+    cursor:pointer;
+    transition:transform .18s ease, background .18s ease;
+  }
+  .work-card:hover{ transform:translateY(-4px); background:rgba(255,255,255,0.07); }
+  .wc-num{ font-family:var(--font-display); font-weight:700; font-size:11px; color:var(--gold); letter-spacing:.08em; margin-bottom:10px; }
+  .wc-thumb{ border-radius:12px; overflow:hidden; aspect-ratio:16/11; margin-bottom:14px; }
+  .wc-thumb img{ width:100%; height:100%; object-fit:cover; }
+  .work-card h4{ font-family:var(--font-display); font-weight:700; font-size:15px; color:#fff; margin:0 0 5px; }
+  .work-card p{ font-size:12px; color:rgba(255,255,255,0.6); line-height:1.5; }
+
+  /* ---------- HOME · EXPERTISE + PROCESS ---------- */
+  .ep-grid{ display:grid; grid-template-columns:1fr 1fr; gap:50px; margin-bottom:52px; }
+  @media (max-width:820px){ .ep-grid{ grid-template-columns:1fr; gap:36px; } }
+  .solo-head{ font-family:var(--font-display); font-weight:800; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--navy); margin:0 0 22px; }
+  .expertise-list{ display:flex; flex-direction:column; gap:20px; }
+  .ex-item{ display:flex; gap:16px; align-items:flex-start; }
+  .ex-icon{ width:42px; height:42px; min-width:42px; border-radius:11px; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; }
+  .ex-icon svg{ width:19px; height:19px; }
+  .ex-item b{ display:block; font-family:var(--font-display); font-size:14px; font-weight:700; color:var(--navy-dark); margin-bottom:3px; }
+  .ex-item span{ font-size:12.5px; color:var(--text-soft); line-height:1.55; }
+  .process-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; position:relative; }
+  @media (max-width:640px){ .process-row{ grid-template-columns:repeat(2,1fr); row-gap:26px; } }
+  .process-row::before{
+    content:"";
+    position:absolute; top:26px; left:13%; right:13%;
+    border-top:2px dashed var(--line);
+    z-index:0;
+  }
+  @media (max-width:640px){ .process-row::before{ display:none; } }
+  .proc-step{ position:relative; z-index:1; text-align:center; }
+  .proc-circle{
+    width:52px; height:52px; margin:0 auto 14px;
+    border-radius:14px;
+    background:#fff;
+    border:1.5px solid var(--line);
+    box-shadow:0 4px 12px rgba(30,42,69,0.06);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-weight:800; font-size:14px; color:var(--navy);
+  }
+  .proc-step b{ display:block; font-family:var(--font-display); font-size:13.5px; font-weight:700; color:var(--navy-dark); margin-bottom:5px; }
+  .proc-step p{ font-size:11.5px; color:var(--text-soft); line-height:1.5; padding:0 4px; }
+
+  /* ---------- HOME · QUOTE ---------- */
+  .quote-band{
+    background:var(--card);
+    border-radius:28px;
+    padding:44px 48px;
+    box-shadow:0 4px 16px rgba(30,42,69,0.05);
+    margin-bottom:44px;
+    position:relative;
+  }
+  .qb-mark{ font-family:var(--font-display); font-size:64px; color:var(--gold); line-height:1; margin-bottom:6px; }
+  .quote-band p{ font-family:var(--font-display); font-style:italic; font-weight:500; font-size:clamp(17px,2vw,22px); color:var(--navy-dark); line-height:1.55; max-width:760px; margin-bottom:24px; }
+  .qb-author{ display:flex; align-items:center; gap:12px; }
+  .qb-author img{ width:38px; height:38px; border-radius:50%; object-fit:cover; }
+  .qb-author span{ font-family:var(--font-display); font-weight:700; font-size:13px; color:var(--navy); }
+
+  /* ---------- HOME · CONNECT ---------- */
+  .connect-band{
+    background:linear-gradient(150deg, var(--navy) 0%, var(--navy-dark) 100%);
+    border-radius:28px;
+    padding:44px 48px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .connect-band h2{ font-family:var(--font-display); font-weight:800; font-size:clamp(24px,3vw,32px); color:#fff; margin:0 0 8px; letter-spacing:.01em; }
+  .connect-band > div:first-child p{ font-size:13px; color:rgba(255,255,255,0.65); max-width:280px; line-height:1.6; }
+  .connect-info{ display:flex; flex-direction:column; gap:8px; font-family:var(--font-display); font-weight:600; font-size:12.5px; color:rgba(255,255,255,0.85); }
+  .connect-band .btn-download{ background:#fff; color:var(--navy); box-shadow:none; }
+  .connect-band .btn-download:hover{ box-shadow:0 8px 20px rgba(0,0,0,0.18); }
+
+  /* ---------- PROFILE ---------- */
+  .profile-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:30px; }
+  .btn-download{
+    display:inline-flex; align-items:center; gap:9px;
+    background:var(--navy); color:#fff;
+    font-family:var(--font-display); font-weight:700; font-size:13px;
+    padding:13px 22px; border-radius:999px;
+    box-shadow:0 6px 18px rgba(43,58,92,0.25);
+    transition:transform .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .btn-download:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(43,58,92,0.32); }
+
+  .profile-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:28px; }
+  @media (max-width:820px){ .profile-grid{ grid-template-columns:1fr; } }
+  .card{ background:var(--card); border-radius:var(--radius); padding:30px; box-shadow:0 4px 16px rgba(30,42,69,0.05); }
+  .profile-text p{ line-height:1.75; font-size:14.5px; color:var(--text-soft); margin-bottom:16px; }
+  .skill-tag{
+    display:inline-block;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:12px;
+    padding:8px 14px;
+    border-radius:999px;
+    margin:0 8px 8px 0;
+    background:var(--bg);
+    color:var(--navy);
+  }
+  .pillars{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px; }
+  .pillars li{ display:flex; gap:14px; align-items:flex-start; }
+  .pillars strong{ display:block; font-family:var(--font-display); font-size:14px; margin-bottom:3px; color:var(--navy-dark); }
+  .pillars span{ font-size:12.5px; color:var(--text-soft); line-height:1.5; }
+
+  /* ---------- FOCUS AREAS ---------- */
+  .focus-panel{ background:var(--card); border-radius:var(--radius); padding:30px; margin-bottom:44px; box-shadow:0 4px 16px rgba(30,42,69,0.05); }
+  .focus-head{ display:flex; justify-content:space-between; margin-bottom:24px; }
+  .focus-head p{ color:var(--text-soft); font-size:13px; line-height:1.6; max-width:620px; margin-top:8px; }
+  .focus-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  .focus-card{ display:flex; gap:16px; align-items:flex-start; padding:20px; border:1px solid var(--line); border-radius:18px; background:var(--bg); }
+  .focus-card b{ display:block; font-family:var(--font-display); font-size:14px; font-weight:700; color:var(--navy-dark); margin-bottom:4px; }
+  .focus-card span{ font-size:12.5px; color:var(--text-soft); line-height:1.55; }
+  @media(max-width:640px){ .focus-grid{grid-template-columns:1fr;} }
+
+  /* ---------- CLIFTONSTRENGTHS ---------- */
+  .strengths-card{ margin-bottom:20px; }
+  .strengths-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+  .strengths-head p{ max-width:650px; font-size:13.5px; line-height:1.65; color:var(--text-soft); }
+  .strengths-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  @media (max-width:900px){ .strengths-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .strengths-grid{ grid-template-columns:1fr; } }
+  .strength-card{ position:relative; overflow:hidden; border-radius:18px; padding:20px 18px 18px; background:var(--bg); min-height:190px; border-top:5px solid var(--strength); }
+  .strength-card::after{ content:""; position:absolute; right:-22px; bottom:-30px; width:92px; height:92px; border-radius:50%; background:var(--strength); opacity:.07; }
+  .strength-rank{ font-family:var(--font-display); font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--strength); margin-bottom:10px; }
+  .strength-card h5{ font-family:var(--font-display); font-size:17px; font-weight:800; margin:0 0 5px; color:var(--navy-dark); }
+  .strength-domain{ display:inline-block; font-family:var(--font-display); font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--strength); margin-bottom:12px; }
+  .strength-card p{ position:relative; z-index:1; font-size:12.5px; line-height:1.55; color:var(--text-soft); }
+  .strength-card.restorative, .strength-card.discipline{ --strength:#7F2583; }
+  .strength-card.competition{ --strength:#E87500; }
+  .strength-card.individualisation{ --strength:#007CC3; }
+  .strength-card.analytical{ --strength:#00945E; }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-panel{
+    background:linear-gradient(150deg, var(--navy) 0%, var(--navy-dark) 100%);
+    border-radius:32px;
+    padding:44px 40px 8px;
+    position:relative;
+    overflow:hidden;
+  }
+  .timeline-panel::before{
+    content:"";
+    position:absolute;
+    width:300px; height:300px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.04);
+    top:-140px; right:-100px;
+  }
+  .tl-title{
+    font-family:'Manrope', sans-serif;
+    font-style:normal;
+    font-weight:800;
+    font-size:clamp(20px,2.6vw,27px);
+    color:#fff;
+    margin:0 0 34px;
+    position:relative;
+    z-index:1;
+  }
+  .tl-title span{ color:var(--gold); }
+  .timeline{ position:relative; padding-bottom:36px; z-index:1; }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:9px; top:6px; bottom:6px;
+    width:0;
+    border-left:2px dashed rgba(255,255,255,0.3);
+  }
+  .tl-item{ position:relative; padding-left:38px; margin-bottom:30px; }
+  .tl-item:last-child{ margin-bottom:0; }
+  .tl-dot{
+    position:absolute; left:0; top:4px;
+    width:20px; height:20px; border-radius:50%;
+    background:var(--gold);
+    border:4px solid var(--navy-dark);
+    box-shadow:0 0 0 2px rgba(255,255,255,0.25);
+  }
+  .tl-card h5{ font-family:var(--font-display); font-weight:700; font-size:14.5px; color:#fff; margin:0 0 6px; letter-spacing:.01em; }
+  .tl-card p{ font-size:13px; color:rgba(255,255,255,0.68); line-height:1.65; max-width:640px; margin:0; }
+  .experience-timeline{ margin-bottom:20px; }
+  .tl-intro{ position:relative; z-index:1; color:rgba(255,255,255,.68); font-size:13px; line-height:1.6; max-width:650px; margin:-20px 0 34px; }
+  .timeline-zigzag{ display:grid; grid-template-columns:1fr 1fr; column-gap:70px; row-gap:0; padding:0 0 30px; }
+  .timeline-zigzag::before{ left:50%; top:10px; bottom:10px; transform:translateX(-50%); border-left:2px dashed rgba(255,255,255,.28); }
+  .timeline-zigzag .tl-item{ padding:0 0 34px; margin:0; width:calc(100% - 35px); }
+  .timeline-zigzag .tl-item:nth-child(odd){ grid-column:1; justify-self:end; text-align:right; padding-right:28px; }
+  .timeline-zigzag .tl-item:nth-child(even){ grid-column:2; justify-self:start; padding-left:28px; }
+  .timeline-zigzag .tl-item:nth-child(odd) .tl-dot{ left:auto; right:-10px; }
+  .timeline-zigzag .tl-item:nth-child(even) .tl-dot{ left:-10px; }
+  .timeline-zigzag .tl-card{ background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09); border-radius:18px; padding:18px 20px; }
+  .timeline-zigzag .tl-card h5{ font-size:15px; margin-bottom:7px; }
+  .timeline-zigzag .tl-card p{ font-size:12.5px; line-height:1.6; max-width:none; }
+  .tl-type{ display:inline-block; font-family:var(--font-display); font-size:9px; font-weight:800; letter-spacing:.14em; color:var(--gold); margin-bottom:8px; }
+  .tl-type.volunteer{ color:#fff; opacity:.72; }
+  @media(max-width:760px){
+    .timeline-zigzag{ display:block; padding-left:28px; }
+    .timeline-zigzag::before{ left:9px; transform:none; }
+    .timeline-zigzag .tl-item,.timeline-zigzag .tl-item:nth-child(odd),.timeline-zigzag .tl-item:nth-child(even){ width:100%; padding:0 0 24px 28px; text-align:left; justify-self:auto; }
+    .timeline-zigzag .tl-item:nth-child(odd) .tl-dot,.timeline-zigzag .tl-item:nth-child(even) .tl-dot{ left:-10px; right:auto; }
+  }
+
+
+  /* ---------- RESUME BREAKDOWN ---------- */
+  .resume-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:820px){ .resume-grid{ grid-template-columns:1fr; } }
+  .resume-block{ padding:28px; }
+  .resume-row{ display:flex; gap:16px; padding:12px 0; border-top:1px solid var(--line); }
+  .resume-row:first-of-type{ border-top:none; }
+  .rr-date{ font-family:var(--font-display); font-weight:600; font-size:11px; color:var(--navy); white-space:nowrap; padding-top:1px; min-width:118px; }
+  .resume-row b{ display:block; font-family:var(--font-display); font-size:13.5px; font-weight:700; color:var(--navy-dark); margin-bottom:2px; }
+  .resume-row span{ font-size:12px; color:var(--text-soft); }
+
+  /* ---------- COURSES ---------- */
+  .term-tabs{ display:inline-flex; gap:4px; background:var(--card); padding:6px; border-radius:999px; margin-bottom:28px; box-shadow:0 4px 16px rgba(30,42,69,0.05); }
+  .term-tab{ font-family:var(--font-display); font-weight:600; font-size:12.5px; padding:9px 20px; border-radius:999px; cursor:pointer; color:var(--text-soft); }
+  .term-tab.active{ background:var(--navy); color:#fff; }
+  .term-view{ display:none; }
+  .term-view.active{ display:block; animation:fade .3s ease; }
+  .placeholder-card{ background:var(--card); border-radius:var(--radius); padding:48px; text-align:center; box-shadow:0 4px 16px rgba(30,42,69,0.05); }
+  .placeholder-card .num-badge{ margin:0 auto 18px; }
+  .placeholder-card h4{ font-family:var(--font-display); font-size:18px; font-weight:700; color:var(--navy-dark); margin:0 0 8px; }
+  .placeholder-card p{ font-size:13.5px; color:var(--text-soft); max-width:380px; margin:0 auto; line-height:1.6; }
+  .course-card{ background:var(--card); border-radius:var(--radius); margin-bottom:18px; overflow:hidden; box-shadow:0 4px 16px rgba(30,42,69,0.05); }
+  .course-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 28px; cursor:pointer; gap:16px; flex-wrap:wrap;
+  }
+  .course-head .left{ display:flex; align-items:center; gap:16px; }
+  .code-circle{
+    width:52px;height:52px; border-radius:50%;
+    background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-weight:700; font-size:12.5px; text-align:center; line-height:1.1;
+  }
+  .course-head h3{ font-family:var(--font-display); font-size:19px; font-weight:800; margin:0; color:var(--navy-dark); }
+  .course-head .meta-line{ font-size:12px; color:var(--text-soft); margin-top:3px; }
+  .chevron{ width:34px;height:34px; border-radius:50%; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--navy); transition:transform .2s ease; flex-shrink:0; }
+  .course-card.open .chevron{ transform:rotate(45deg); background:var(--navy); color:#fff; border-color:var(--navy); }
+  .course-body{ display:none; padding:0 28px 32px; }
+  .course-card.open .course-body{ display:block; }
+  .course-desc{ font-size:14px; line-height:1.7; color:var(--text-soft); max-width:760px; margin-bottom:24px; }
+  .mini-h{ font-family:var(--font-display); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--navy); margin:0 0 14px; }
+  .obj-list{ margin:0 0 26px; padding-left:18px; font-size:13.5px; color:var(--text-soft); line-height:1.85; }
+  .project-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px 24px; }
+  @media (max-width:700px){ .project-grid{ grid-template-columns:1fr; } }
+  .project-item{ display:flex; gap:12px; }
+  .project-item .num-badge{ width:30px; height:30px; font-size:11px; }
+  .project-item h5{ font-family:var(--font-display); font-size:13.5px; font-weight:700; margin:0 0 3px; color:var(--navy-dark); }
+  .project-item p{ font-size:12.5px; color:var(--text-soft); line-height:1.55; }
+  .project-item .grade{ display:inline-block; margin-top:5px; font-size:10.5px; font-weight:700; color:var(--gold); letter-spacing:.03em; text-transform:uppercase; }
+
+  .evidence{ border-radius:16px; overflow:hidden; margin:20px 0 4px; max-width:460px; box-shadow:0 4px 14px rgba(30,42,69,0.08); }
+  .evidence img{ width:100%; height:auto; display:block; }
+  .evidence .cap{ background:var(--navy); color:#fff; font-size:11px; padding:10px 14px; display:flex; justify-content:space-between; gap:10px; font-family:var(--font-display); font-weight:600; }
+  .evidence .cap b{ color:var(--gold); font-weight:700; }
+
+
+  /* ---------- FEATURED COURSE PROJECTS ---------- */
+  .featured-project{
+    margin:6px 0 28px;
+    padding:24px 26px;
+    border-radius:20px;
+    background:linear-gradient(135deg, rgba(43,58,92,0.07), rgba(199,154,86,0.08));
+    border:1px solid rgba(43,58,92,0.10);
+    position:relative;
+    overflow:hidden;
+  }
+  .featured-project::after{
+    content:"";
+    position:absolute;
+    width:150px; height:150px;
+    border-radius:50%;
+    background:rgba(199,154,86,0.08);
+    right:-55px; top:-70px;
+  }
+  .fp-kicker{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:10.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:8px;
+  }
+  .featured-project h4{
+    font-family:var(--font-display);
+    font-size:20px;
+    font-weight:800;
+    color:var(--navy-dark);
+    margin:0 0 9px;
+    position:relative; z-index:1;
+  }
+  .featured-project > p{
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--text-soft);
+    max-width:760px;
+    margin:0 0 16px;
+    position:relative; z-index:1;
+  }
+  .fp-takeaway{
+    display:flex;
+    gap:11px;
+    align-items:flex-start;
+    position:relative; z-index:1;
+  }
+  .fp-takeaway .spark{
+    width:28px; height:28px; min-width:28px;
+    border-radius:9px;
+    background:var(--navy);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px;
+    margin-top:1px;
+  }
+  .fp-takeaway b{
+    display:block;
+    font-family:var(--font-display);
+    font-size:12px;
+    color:var(--navy);
+    margin-bottom:3px;
+  }
+  .fp-takeaway span{
+    font-size:12.5px;
+    line-height:1.55;
+    color:var(--text-soft);
+  }
+
+  /* ---------- ROTATIONS ---------- */
+  .subtabs{ display:inline-flex; gap:4px; background:var(--card); padding:6px; border-radius:999px; margin-bottom:32px; box-shadow:0 4px 16px rgba(30,42,69,0.05); }
+  .subtab{ font-family:var(--font-display); font-weight:600; font-size:12.5px; padding:9px 20px; border-radius:999px; cursor:pointer; color:var(--text-soft); }
+  .subtab.active{ background:var(--navy); color:#fff; }
+  .subview{ display:none; }
+  .subview.active{ display:block; animation:fade .3s ease; }
+
+  .protocol-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start; }
+  @media (max-width:900px){ .protocol-grid{ grid-template-columns:1fr; } }
+  .protocol{ background:var(--card); border-radius:var(--radius); padding:26px; box-shadow:0 4px 16px rgba(30,42,69,0.05); }
+  .protocol .num-badge{ margin-bottom:16px; }
+  .protocol h4{ font-family:var(--font-display); font-size:16.5px; font-weight:700; margin:0 0 10px; color:var(--navy-dark); }
+  .protocol p{ font-size:13px; color:var(--text-soft); line-height:1.65; }
+  .protocol .evidence{ margin-top:16px; max-width:none; }
+
+  .partner-card{ background:var(--card); border-radius:var(--radius); overflow:hidden; box-shadow:0 4px 16px rgba(30,42,69,0.05); }
+  .partner-band{ background:var(--navy); padding:30px 34px; color:#fff; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+  .partner-band h3{ font-family:var(--font-display); font-size:22px; font-weight:800; margin:0 0 4px; }
+  .partner-band a{ font-size:12.5px; color:rgba(255,255,255,0.75); }
+  .partner-body{ padding:30px 34px 34px; }
+  .partner-body p{ font-size:14px; line-height:1.7; color:var(--text-soft); margin-bottom:18px; }
+  .trifecta{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:20px 0 26px; }
+  @media (max-width:640px){ .trifecta{ grid-template-columns:1fr; } }
+  .trifecta div{ background:var(--bg); border-radius:16px; padding:18px; text-align:center; }
+  .trifecta div b{ display:block; font-family:var(--font-display); font-size:12px; font-weight:700; color:var(--navy); margin-bottom:5px; }
+  .trifecta div span{ font-size:11.5px; color:var(--text-soft); }
+  .prog-list{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+  .contact-block{ font-size:12.5px; color:var(--text-soft); line-height:2; border-top:1px solid var(--line); padding-top:16px; }
+
+  /* ---------- CAPSTONE ---------- */
+  .team-strip{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:30px; }
+  .stat-band{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:0 0 40px; }
+  @media (max-width:700px){ .stat-band{ grid-template-columns:1fr; } }
+  .stat-band .cell{ background:var(--card); border-radius:var(--radius); padding:26px; box-shadow:0 4px 16px rgba(30,42,69,0.05); }
+  .stat-band .cell .big{ font-family:var(--font-display); font-size:36px; font-weight:800; color:var(--navy); line-height:1; }
+  .stat-band .cell p{ font-size:12.5px; color:var(--text-soft); margin-top:10px; line-height:1.5; }
+  .cap-section{ margin-bottom:20px; }
+  .cap-section p{ font-size:14.5px; line-height:1.75; color:var(--text-soft); max-width:760px; margin:0 0 12px; }
+  .compare{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+  @media (max-width:700px){ .compare{ grid-template-columns:1fr; } }
+  .compare .box{ background:var(--bg); border-radius:16px; padding:18px; }
+  .compare .box h5{ font-family:var(--font-display); font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin:0 0 8px; color:var(--navy); }
+  .compare .box p{ font-size:13px; margin:0; }
+  .stakeholder-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:16px; }
+  .stakeholder-grid .sh{ display:flex; gap:12px; }
+  .stakeholder-grid .sh .num-badge{ width:32px; height:32px; font-size:11px; }
+  .stakeholder-grid .sh b{ display:block; font-size:13.5px; margin-bottom:4px; color:var(--navy-dark); }
+  .stakeholder-grid .sh span{ font-size:12px; color:var(--text-soft); line-height:1.5; }
+
+  footer{ max-width:1240px; margin:0 auto; padding:26px 6vw 40px; font-size:11.5px; color:var(--text-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+/* ---------- 2026-08 portfolio refinements ---------- */
+body{ font-size:16px; }
+.ph-sub{ font-size:17px; }
+.lede{ font-size:16.5px; max-width:760px; }
+.profile-text p,.cap-section p,.partner-body p{ font-size:15.5px; }
+.course-desc{ font-size:15.5px; max-width:820px; line-height:1.75; }
+.obj-list{ font-size:14.5px; }
+.course-head h3{ font-size:20px; }
+.course-head .meta-line{ font-size:13px; }
+.project-item p,.stakeholder-grid .sh span,.resume-row span{ font-size:13px; }
+.ex-item span,.protocol p{ font-size:13.5px; }
+.tab,.term-tab,.subtab{ font-size:13.5px; }
+footer{ font-size:12.5px; }
+
+.artifact-section-title{ margin-top:8px; }
+.artifact-stack{ display:flex; flex-direction:column; gap:20px; margin-bottom:12px; }
+.artifact-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:26px 28px;
+  box-shadow:0 5px 18px rgba(30,42,69,.05);
+}
+.artifact-topline{ margin-bottom:8px; }
+.artifact-label{
+  font-family:var(--font-display);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.artifact-card h4{
+  font-family:var(--font-display);
+  font-size:20px;
+  color:var(--navy-dark);
+  margin:0 0 10px;
+}
+.artifact-summary{ max-width:650px; }
+.artifact-summary p{
+  font-size:14.5px;
+  line-height:1.72;
+  color:var(--text-soft);
+}
+.artifact-reflection{
+  margin-top:20px;
+  padding:18px 20px;
+  border-radius:16px;
+  background:rgba(43,58,92,.06);
+  display:flex;
+  gap:12px;
+  width:100%;
+  max-width:940px;
+}
+.artifact-reflection .spark{
+  width:30px;height:30px;min-width:30px;border-radius:9px;
+  background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;
+}
+.artifact-reflection b{
+  display:block;
+  font-family:var(--font-display);
+  font-size:13.5px;
+  color:var(--navy);
+  margin-bottom:5px;
+}
+.artifact-reflection p{
+  font-size:14.5px;
+  line-height:1.72;
+  color:var(--text-soft);
+  margin:0;
+}
+.artifact-btn{
+  display:inline-flex;
+  margin-top:14px;
+  padding:9px 15px;
+  border-radius:999px;
+  background:var(--navy);
+  color:#fff;
+  font-family:var(--font-display);
+  font-size:12.5px;
+  font-weight:700;
+}
+.artifact-media{ max-width:650px; margin-top:14px; }
+
+.seminar-overview{ margin-bottom:20px; }
+.seminar-overview p{ font-size:15.5px; line-height:1.75; color:var(--text-soft); max-width:820px; }
+.seminar-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-bottom:24px;
+}
+.seminar-card{
+  background:var(--card);
+  border-radius:20px;
+  padding:24px;
+  box-shadow:0 4px 16px rgba(30,42,69,.05);
+}
+.seminar-num{
+  font-family:var(--font-display);
+  color:var(--gold);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+.seminar-card h4{
+  font-family:var(--font-display);
+  color:var(--navy-dark);
+  font-size:17px;
+  margin:8px 0 7px;
+}
+.seminar-card p{ font-size:14px; line-height:1.65; color:var(--text-soft); }
+.seminar-reflection{ margin-top:10px; }
+.seminar-reflection > p{ max-width:650px; }
+@media(max-width:760px){ .seminar-grid{grid-template-columns:1fr;} }
+
+.capstone-overview p{ font-size:15.5px; line-height:1.75; color:var(--text-soft); max-width:900px; }
+.deliverable-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.deliverable{
+  background:var(--bg);
+  border-radius:16px;
+  padding:18px;
+}
+.deliverable span{
+  font-family:var(--font-display);
+  color:var(--gold);
+  font-size:11px;
+  font-weight:800;
+}
+.deliverable b{
+  display:block;
+  font-family:var(--font-display);
+  color:var(--navy-dark);
+  font-size:14px;
+  margin:5px 0 6px;
+}
+.deliverable p{ font-size:13.5px; line-height:1.6; color:var(--text-soft); }
+@media(max-width:700px){ .deliverable-grid{grid-template-columns:1fr;} }
+
+/* Keep navigation usable after adding Seminars */
+@media(max-width:900px){
+  .tabbar{ overflow-x:auto; max-width:100%; }
+  .tab{ padding:10px 15px; }
+}
+
+.artifact-document-wrap{
+  width:100%;
+  margin-top:18px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  background:#f4f5f7;
+}
+.artifact-document{
+  display:block;
+  width:100%;
+  height:720px;
+  border:0;
+  background:#fff;
+}
+.artifact-fallback{
+  padding:20px;
+  font-size:14px;
+  color:var(--text-soft);
+}
+.artifact-media{
+  width:100%;
+  max-width:none;
+  margin-top:18px;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#f7f7f8;
+}
+@media(max-width:760px){
+  .artifact-document{height:560px;}
+}
+
+/* ---------- consistent content widths ---------- */
+/* Keep text blocks aligned to the same right edge inside each section/card. */
+.course-body,
+.artifact-card,
+.card,
+.protocol,
+.partner-body,
+.cap-section,
+.capstone-overview,
+.capstone-deliverables,
+.seminar-card,
+.seminar-overview {
+  width:100%;
+}
+
+.course-desc,
+.artifact-summary,
+.artifact-reflection,
+.artifact-media,
+.artifact-document-wrap,
+.cap-section p,
+.capstone-overview p,
+.partner-body p,
+.seminar-overview p,
+.featured-project .artifact-summary,
+.featured-project .artifact-reflection {
+  width:100%;
+  max-width:none;
+}
+
+.artifact-summary p,
+.artifact-reflection p {
+  width:100%;
+  max-width:none;
+}
+
+/* Match horizontal inset for artifact overview, media, and reflection. */
+.artifact-card {
+  padding-left:30px;
+  padding-right:30px;
+}
+
+.artifact-summary,
+.artifact-media,
+.artifact-document-wrap,
+.artifact-reflection {
+  margin-left:0;
+  margin-right:0;
+}
+
+/* Make general page descriptions less narrow so the right edge feels consistent. */
+.lede {
+  max-width:900px;
+}
+
+.profile-text p,
+.course-desc,
+.protocol p,
+.partner-body p,
+.cap-section p,
+.capstone-overview p {
+  max-width:none;
+}
+
+@media (max-width:760px){
+  .artifact-card{
+    padding-left:20px;
+    padding-right:20px;
+  }
+}
+
+/* ---------- seminar highlights ---------- */
+.seminar-highlights{
+  margin-top:30px;
+}
+.seminar-highlights > .mini-h{
+  margin-bottom:16px;
+}
+.seminar-reflection{
+  background:var(--card);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:0 4px 16px rgba(30,42,69,.05);
+  margin-bottom:20px;
+}
+.seminar-reflection h4{
+  font-family:var(--font-display);
+  font-size:22px;
+  color:var(--navy-dark);
+  margin:6px 0 12px;
+}
+.fp-kicker{
+  font-family:var(--font-display);
+  text-transform:uppercase;
+  letter-spacing:.11em;
+  font-size:11px;
+  font-weight:800;
+  color:var(--gold);
+}
+.seminar-strengths{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+.seminar-strengths .strength-card{
+  border-radius:16px;
+  padding:16px;
+  color:#fff;
+  min-height:145px;
+}
+.seminar-strengths .strength-card h5{
+  margin:5px 0 7px;
+  font-family:var(--font-display);
+  font-size:15px;
+}
+.seminar-strengths .strength-card p{
+  font-size:12.5px;
+  line-height:1.5;
+  color:rgba(255,255,255,.9);
+}
+.seminar-strengths .strength-rank{
+  font-family:var(--font-display);
+  font-size:10.5px;
+  font-weight:800;
+  opacity:.85;
+}
+/* Gallup domain colours used in the uploaded CliftonStrengths report */
+.seminar-strengths .restorative,
+.seminar-strengths .discipline{ background:#7F2A8C; }
+.seminar-strengths .competition{ background:#EA7600; }
+.seminar-strengths .individualisation{ background:#147DC1; }
+.seminar-strengths .analytical{ background:#079B72; }
+
+@media(max-width:950px){
+  .seminar-strengths{ grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:560px){
+  .seminar-strengths{ grid-template-columns:1fr; }
+}
+
+/* ---------- capstone program overview ---------- */
+.capstone-program-overview{
+  margin:28px 0 34px;
+  padding:32px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+}
+.capstone-program-overview > h3{
+  font-family:var(--font-display);
+  color:var(--navy-dark);
+  font-size:26px;
+  margin:5px 0 12px;
+}
+.capstone-program-overview > p{
+  max-width:none;
+  margin:0 0 28px;
+  font-size:16px;
+  line-height:1.75;
+  color:var(--text-soft);
+}
+.capstone-year-path{
+  display:flex;
+  flex-direction:column;
+}
+.capstone-step{
+  display:grid;
+  grid-template-columns:62px 1fr;
+  gap:18px;
+  align-items:start;
+  padding:20px 0;
+}
+.step-number{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:var(--navy-dark);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:13px;
+}
+.step-label{
+  display:block;
+  color:var(--gold);
+  font-family:var(--font-display);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-size:11px;
+  font-weight:800;
+  margin-bottom:4px;
+}
+.capstone-step h4{
+  font-family:var(--font-display);
+  color:var(--navy-dark);
+  font-size:19px;
+  margin:0 0 7px;
+}
+.capstone-step p{
+  max-width:none;
+  margin:0;
+  color:var(--text-soft);
+  line-height:1.7;
+}
+.capstone-connector{
+  height:26px;
+  width:2px;
+  background:var(--line);
+  margin-left:25px;
+}
+@media(max-width:650px){
+  .capstone-program-overview{padding:22px;}
+  .capstone-step{grid-template-columns:48px 1fr;gap:13px;}
+  .step-number{width:42px;height:42px;}
+  .capstone-connector{margin-left:20px;}
+}
+
+/* ---------- visible coursework artifact pages ---------- */
+.artifact-page-gallery{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  margin-top:18px;
+}
+.artifact-page{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 5px 18px rgba(30,42,69,.05);
+}
+.artifact-page-label{
+  padding:8px 12px;
+  font-family:var(--font-display);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--text-soft);
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.artifact-page img{
+  display:block;
+  width:100%;
+  height:auto;
+  background:#fff;
+}
+
+/* ---------- coursework artifact carousels ---------- */
+.artifact-carousel{
+  width:100%;
+  margin-top:18px;
+  position:relative;
+}
+.artifact-slide{
+  display:none;
+  width:100%;
+}
+.artifact-slide.active{
+  display:block;
+}
+.carousel-controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  margin-top:12px;
+}
+.carousel-btn{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--navy-dark);
+  font-family:var(--font-display);
+  font-size:24px;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 3px 10px rgba(30,42,69,.06);
+  transition:transform .15s ease, background .15s ease, color .15s ease;
+}
+.carousel-btn:hover{
+  transform:translateY(-1px);
+  background:var(--navy);
+  color:#fff;
+}
+.carousel-counter{
+  min-width:56px;
+  text-align:center;
+  font-family:var(--font-display);
+  font-size:12px;
+  font-weight:700;
+  color:var(--text-soft);
+}
+
+.research-figure{margin:20px 0;max-width:760px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}.research-figure img{display:block;width:100%;height:auto}.research-figure figcaption{font-size:14px;color:#526070;padding:10px 4px 2px}.research-figure small{display:block;margin-top:4px}.partner-body h3{margin-top:24px}.cap-section .artifact-reflection{margin-top:18px}
+</style>
+</head>
+<body>
+<div class="topbar">
+<div class="brand"><span class="dot"></span>Lakshan Sivathasan <span class="sub">  -  MSc Medical Sciences</span></div>
+<nav class="tabbar" id="tabbar">
+<div class="tab active" data-view="home">Home</div>
+<div class="tab" data-view="profile">Profile</div>
+<div class="tab" data-view="courses">Coursework</div><div class="tab" data-view="seminars">Seminars</div>
+<div class="tab" data-view="rotations">Rotations</div>
+<div class="tab" data-view="capstone">Capstone</div>
+</nav>
+</div>
+<main>
+<!-- HOME -->
+<section class="view active" id="view-home">
+<!-- EDITORIAL HERO -->
+<div class="port-hero">
+<div class="ph-tagrow">
+<span class="ph-tag">RESEARCHER · SCICOMM · POLICY</span>
+</div>
+<div class="ph-grid">
+<div class="ph-text">
+<h1 class="ph-huge">Lakshan's<br/>ePortfolio</h1>
+<div class="ph-rule"></div>
+<p class="ph-sub">Welcome to my ePortfolio, where you can learn a little more about my academic and professional background, the experiences that have shaped me, and some of the projects I have worked on along the way.</p>
+</div>
+<div class="ph-photo-wrap">
+<div class="ph-blob"></div>
+<img alt="Lakshan Sivathasan holding his degree outside University College, Western University" class="ph-photo" src="portfolio-media-95e30f1f50b0b7b0.jpg"/>
+<div class="ph-badge">
+<svg viewbox="0 0 120 120">
+<path d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0" fill="none" id="badgePath"></path>
+<text fill="#fff" font-size="9.3" letter-spacing="1.5">
+<textpath href="#badgePath" startoffset="0%">MSc CANDIDATE • CLASS OF 2027 • </textpath>
+</text>
+</svg>
+<span class="ph-badge-star">✦</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SELECTED RECORD (dark panel, replaces old featured/explore sections) -->
+<div class="work-panel">
+<div class="work-head">
+<h3>The Record</h3>
+<span class="view-all" data-goto="capstone">View Capstone <span>→</span></span>
+</div>
+<div class="work-grid">
+<div class="work-card" data-goto="profile">
+<div class="wc-num">01</div>
+<div class="wc-thumb"><img alt="Professional profile" src="portfolio-media-95e30f1f50b0b7b0.jpg"/></div>
+<h4>Professional Profile</h4>
+<p>Résumé breakdown, core skills, and the journey timeline</p>
+</div>
+<div class="work-card" data-goto="courses">
+<div class="wc-num">02</div>
+<div class="wc-thumb"><img alt="Coursework" src="portfolio-media-f58e1f7ab84e700e.jpg"/></div>
+<h4>Coursework</h4>
+<p>Summer, Fall &amp; Winter terms  -  objectives &amp; projects</p>
+</div>
+<div class="work-card" data-goto="rotations">
+<div class="wc-num">03</div>
+<div class="wc-thumb"><img alt="Rotations" src="portfolio-media-ebbc30b53f989b55.jpg"/></div>
+<h4>Rotations</h4>
+<p>RT-qPCR &amp; Western blot bench work, plus LDA London</p>
+</div>
+</div>
+</div>
+<!-- FOCUS AREAS -->
+<div class="focus-panel">
+<div class="focus-head">
+<div>
+<h3 class="solo-head">Focus Areas</h3>
+<p>Some of the areas I have spent the most time developing through my academic, research, and community experiences.</p>
+</div>
+</div>
+<div class="focus-grid">
+<div class="focus-card">
+<div class="ex-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M9 2h6M10 2v6.5L4.7 18a2 2 0 0 0 1.8 3h11a2 2 0 0 0 1.8-3L14 8.5V2"></path></svg></div>
+<div><b>Wet-Lab Research</b><span>RT-qPCR, Western blotting, cell culture, and primer validation technique.</span></div>
+</div>
+<div class="focus-card">
+<div class="ex-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.9 8.4 9 9 0 0 1-4-1L3 20l1.2-4.1A8.4 8.4 0 1 1 21 11.5z"></path></svg></div>
+<div><b>Science Communication</b><span>Audience-aware storytelling, from LinkedIn posts to peer review.</span></div>
+</div>
+<div class="focus-card">
+<div class="ex-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3v18M5 8l-3.5 6a3.2 3.2 0 0 0 7 0zM19 8l-3.5 6a3.2 3.2 0 0 0 7 0zM4 8h16"></path></svg></div>
+<div><b>Science Policy</b><span>Understanding the policy decisions and systems that shape health research.</span></div>
+</div>
+<div class="focus-card">
+<div class="ex-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16.5 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+<div><b>Community Engagement</b><span>Connecting research training to real needs through community partnerships.</span></div>
+</div>
+</div>
+</div>
+<!-- CONNECT -->
+<div class="connect-band">
+<div>
+<h2>LET'S CONNECT</h2>
+<p>Questions about the program, the research, or a project in mind  -  happy to talk.</p>
+</div>
+<div class="connect-info">
+<span>lakshansivathasan@gmail.com</span>
+<span>(647) 809-6624</span>
+<span>Toronto, ON</span>
+</div>
+<a class="btn-download" href="mailto:lakshansivathasan@gmail.com"><span>Get in Touch</span></a>
+</div>
+</section>
+<!-- PROFILE -->
+<section class="view" id="view-profile">
+<div class="profile-head">
+<div>
+<h2 class="title">Professional Profile</h2>
+<p class="lede" style="margin-bottom:0;">A course-based Master's candidate building fluency across the full life of medical research  -  from the bench, to the policy table, to the public page.</p>
+</div>
+<a class="btn-download" download="Lakshan_Sivathasan_Resume.pdf" href="portfolio-media-9517fc5072430b4a.pdf">
+<span>Download Résumé</span>
+<svg fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="15"><path d="M12 3v13m0 0l-5-5m5 5l5-5"></path><path d="M4 20h16"></path></svg>
+</a>
+</div>
+<div class="card profile-text" style="margin-bottom:20px;">
+<p>I'm a graduate student in the Master of Science in Medical Sciences program at Schulich Medicine &amp; Dentistry, working through an interdisciplinary program that moves between science communication, research ethics, science policy, wet-lab technique, and community-engaged capstone work. The program's throughline is translation: taking complex medical science and making it usable  -  for other researchers, for policymakers, for patients, and for the public.</p>
+<p>In my science communication coursework, that meant learning to read a room before reading a paper, building hooks, structure, and audience awareness into everything from LinkedIn posts to microteach presentations, and becoming more critical of what makes a source or journal actually trustworthy. In the lab, it meant building technique from the ground up: pipetting, gel work, RNA and protein isolation, qPCR, and Western blotting, applied to a real question about vitamin C and collagen expression in fibroblasts.</p>
+<p>Outside the classroom and the bench, I've been part of a capstone team examining the rise of Type 2 diabetes in Canadian youth, and partnering with the Learning Disabilities Association of London Region to connect research training with community need.</p>
+</div>
+<div class="card strengths-card">
+<div class="strengths-head">
+<div>
+<h4 class="mini-h" style="margin-bottom:6px;">CliftonStrengths Top 5</h4>
+<p>My CliftonStrengths results give a useful snapshot of how I tend to approach problems, teamwork, and my own work. The five themes below are ordered by my assessment results, with each colour representing its CliftonStrengths domain.</p>
+</div>
+</div>
+<div class="strengths-grid">
+<div class="strength-card restorative">
+<div class="strength-rank">01</div>
+<h5>Restorative</h5>
+<span class="strength-domain">Executing</span>
+<p>I am drawn to problems that need fixing. I like figuring out what is not working, breaking the issue down, and finding a practical way forward.</p>
+</div>
+<div class="strength-card competition">
+<div class="strength-rank">02</div>
+<h5>Competition</h5>
+<span class="strength-domain">Influencing</span>
+<p>I am motivated by clear standards and measurable progress. Having something to work toward pushes me to keep improving and raise the quality of my work.</p>
+</div>
+<div class="strength-card discipline">
+<div class="strength-rank">03</div>
+<h5>Discipline</h5>
+<span class="strength-domain">Executing</span>
+<p>I work best when I can create structure. I naturally organize larger goals into smaller steps, keep track of deadlines, and build routines that make the work manageable.</p>
+</div>
+<div class="strength-card individualisation">
+<div class="strength-rank">04</div>
+<h5>Individualisation</h5>
+<span class="strength-domain">Relationship Building</span>
+<p>I pay attention to what makes people different. In teams, I tend to notice where each person is strongest and how those differences can fit together productively.</p>
+</div>
+<div class="strength-card analytical">
+<div class="strength-rank">05</div>
+<h5>Analytical</h5>
+<span class="strength-domain">Strategic Thinking</span>
+<p>I like to understand the reason behind a claim before accepting it. I look for evidence, patterns, and the factors that may be shaping a result before reaching a conclusion.</p>
+</div>
+</div>
+</div>
+<!-- EXPERIENCE TIMELINE -->
+<div class="timeline-panel experience-timeline">
+<div class="tl-title">Work &amp; Volunteer Experience<span>.</span></div>
+<p class="tl-intro">A timeline of the work and volunteer experiences listed on my résumé, from my first community roles to my current coaching positions.</p>
+<div class="timeline timeline-zigzag">
+<div class="tl-item">
+<div class="tl-dot"></div><div class="tl-card"><div class="tl-type volunteer">VOLUNTEER</div><h5>June 2016 to March 2020 · Jane and Finch Community Tennis Association</h5><p>Volunteered in the tennis program for 87 hours, supporting a community organization that uses sport as a way to engage and support young people.</p></div>
+</div>
+<div class="tl-item">
+<div class="tl-dot"></div><div class="tl-card"><div class="tl-type volunteer">VOLUNTEER</div><h5>October 2018 to June 2020 · Canadian Tamil Academy</h5><p>Volunteered in Tamil classes, contributing to a community learning environment and gaining experience working with younger students.</p></div>
+</div>
+<div class="tl-item">
+<div class="tl-dot"></div><div class="tl-card"><div class="tl-type">WORK</div><h5>October 2019 to March 2022 · City of Toronto</h5><p>Worked as both a Leisure Skate Rink Guard and Shinny Rink Guard, helping maintain safe and welcoming public skating spaces.</p></div>
+</div>
+<div class="tl-item">
+<div class="tl-dot"></div><div class="tl-card"><div class="tl-type">WORK</div><h5>February 2020 to Present · Jane and Finch Tennis Association</h5><p>Progressed into a Tennis Youth Head Coach role, leading young players while continuing to contribute to the same community program where I first volunteered.</p></div>
+</div>
+<div class="tl-item">
+<div class="tl-dot"></div><div class="tl-card"><div class="tl-type volunteer">VOLUNTEER</div><h5>September to November 2020 · Humber River Hospital</h5><p>Completed a co-op placement at Humber River Hospital, gaining early exposure to a healthcare environment and direct experience interacting with patients and staff.</p></div>
+</div>
+<div class="tl-item">
+<div class="tl-dot"></div><div class="tl-card"><div class="tl-type">WORK</div><h5>August 2023 to Present · North Toronto Tennis Club</h5><p>Work as a tennis coach, developing players across different skill levels while continuing to build my communication, teaching, and leadership skills.</p></div>
+</div>
+</div>
+</div>
+<!-- RESUME BREAKDOWN -->
+<div class="section-head" style="margin-top:44px;">
+<h3>Résumé, Broken Down</h3>
+<span>Toronto, ON · lakshansivathasan@gmail.com · (647) 809-6624</span>
+</div>
+<div class="resume-grid">
+<div class="card resume-block">
+<h4 class="mini-h">Work Experience</h4>
+<div class="resume-row"><span class="rr-date">Oct 2019 – Mar 2022</span><div><b>Leisure Skate Rink Guard</b><span>City of Toronto · Toronto, ON</span></div></div>
+<div class="resume-row"><span class="rr-date">Oct 2019 – Mar 2022</span><div><b>Shinny Rink Guard</b><span>City of Toronto · Toronto, ON</span></div></div>
+<div class="resume-row"><span class="rr-date">Feb 2020 – Present</span><div><b>Tennis Youth Head Coach</b><span>Jane and Finch Tennis Association · Toronto, ON</span></div></div>
+<div class="resume-row"><span class="rr-date">Aug 2023 – Present</span><div><b>Tennis Coach</b><span>North Toronto Tennis Club · Toronto, ON</span></div></div>
+</div>
+<div class="card resume-block">
+<h4 class="mini-h">Education</h4>
+<div class="resume-row"><span class="rr-date">Sept 2015 – June 2018</span><div><b>School Diploma</b><span>Pierre Laporte Middle School · Toronto, ON</span></div></div>
+<div class="resume-row"><span class="rr-date">Sept 2018 – June 2022</span><div><b>School Diploma</b><span>William Lyon Mackenzie CI · North York, ON</span></div></div>
+<div class="resume-row"><span class="rr-date">Sept 2022 – June 2026</span><div><b>Hons. Spec.  -  Interdisciplinary Medical Sciences</b><span>Western University · London, ON</span></div></div>
+<div class="resume-row"><span class="rr-date">June 2026 – April 2027</span><div><b>MSc Medical Sciences</b><span>Western University · London, ON</span></div></div>
+</div>
+<div class="card resume-block">
+<h4 class="mini-h">Volunteer Experience</h4>
+<div class="resume-row"><span class="rr-date">June 2016 – Mar 2020</span><div><b>Tennis</b><span>Jane and Finch Community Tennis Association · 87 hours</span></div></div>
+<div class="resume-row"><span class="rr-date">Oct 2018 – June 2020</span><div><b>Tamil Class</b><span>Canadian Tamil Academy · 10 hours</span></div></div>
+<div class="resume-row"><span class="rr-date">Sept – Nov 2020</span><div><b>Co-op</b><span>Humber River Hospital · Toronto, ON</span></div></div>
+</div>
+<div class="card resume-block">
+<h4 class="mini-h">Achievements &amp; Certifications</h4>
+<div class="resume-row"><span class="rr-date">May 2018</span><div><b>Gold Medal, Sparring</b><span>Eastern Canadian ITF Tae Kwon Do Championships</span></div></div>
+<div class="resume-row"><span class="rr-date">Dec 2019</span><div><b>Tennis and Education Scholarship Award</b><span>JFCTA</span></div></div>
+<div class="resume-row"><span class="rr-date">2023 – 2026</span><div><b>Dean's Honour List</b><span>Four consecutive years, Western University</span></div></div>
+<div class="resume-row"><span class="rr-date">Sept 2024</span><div><b>WHMIS &amp; Biosafety Training</b><span>Western University</span></div></div>
+</div>
+</div>
+</section>
+<!-- COURSES -->
+<section class="view" id="view-courses">
+<h2 class="title">Coursework</h2>
+<p class="lede">Explore my coursework across the program, including selected assignments and reflections on how each course shaped my learning.</p>
+<div class="term-tabs">
+<div class="term-tab active" data-term="summer">Summer 2026</div>
+<div class="term-tab" data-term="fall">Fall 2026</div>
+<div class="term-tab" data-term="winter">Winter 2027</div>
+</div>
+<div class="term-view active" id="term-summer">
+<div id="course-list">
+<div class="course-card open">
+<div class="course-head">
+<div class="left">
+<div><h3>Communicating Science in the 21st Century</h3><div class="meta-line">Dr. Nicole Campbell &amp; Dr. Adrian Owen · In-person · 4 weeks</div></div>
+</div>
+<div class="chevron">＋</div>
+</div>
+<div class="course-body">
+<p class="course-desc">This course changed how I think about scientific communication. We worked across writing, presentations, peer review, social media, and audio communication, but the biggest lesson for me was that the same information cannot simply be copied from one audience to another. The way a message is framed, structured, and delivered can determine whether people actually understand or remember it.</p>
+<h4 class="mini-h">Learning Objectives</h4>
+<ul class="obj-list">
+<li>Communicate scientific ideas clearly to both scientific and public audiences</li>
+<li>Understand how peer review and publication shape scientific communication</li>
+<li>Think critically about newer formats such as social media, podcasts, and public outreach</li>
+</ul>
+<h4 class="mini-h artifact-section-title">Selected Artifacts</h4>
+<div class="artifact-stack">
+<article class="artifact-card">
+<div class="artifact-topline"><span class="artifact-label">Artifact</span></div>
+<h4>Scrolling Through Science: Outreach Proposal</h4>
+<div class="artifact-summary">
+<p>I designed a 90-minute high-school workshop aimed at helping students judge health information they see on social media. The workshop used real-world posts, group discussion, credibility checks, and a competitive “Fact or Fiction” activity so students could practice spotting red flags instead of only listening to a lecture.</p>
+</div>
+<div class="artifact-carousel" data-carousel="1"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-91fe0c7797f4a8b7.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-07750c32e5d35dc1.jpg"/></div><div class="carousel-controls"><button aria-label="Previous assignment page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 2</span><button aria-label="Next assignment page" class="carousel-btn next" type="button">›</button></div></div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>Why I chose it</b>
+<p>I chose this assignment because it was the first time I had to build a science communication idea from the audience backward. I could not just decide what I wanted to say and then simplify it. I had to think about what high-school students already see online, what would actually hold their attention, what barriers might stop them from participating, and how I would know whether the workshop worked. It made science communication feel less like translating facts and more like designing an experience around the people receiving them.</p>
+</div>
+</div>
+</article>
+<article class="artifact-card">
+<div class="artifact-topline"><span class="artifact-label">Artifact</span></div>
+<h4>Peer Review: Prebunk Pregnancy</h4>
+<div class="artifact-summary">
+<p>For this assignment, I reviewed a classmate’s proposal for a pregnancy-misinformation workshop. I evaluated the rationale, workshop design, evaluation plan, accessibility, recruitment, ethics, and sustainability, then gave specific feedback on what was strong and what still needed to be developed.</p>
+</div>
+<div class="artifact-page-gallery"><div class="artifact-page"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-0af491e493daedfc.jpg"/></div></div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>How it changed my thinking</b>
+<p>Writing the peer review made me realize that useful criticism has to do more than point out a weakness. I had to explain why something mattered and what could make it stronger. For example, saying an evaluation plan was “too broad” was not enough; I needed to ask what outcomes would be measured, whether they were qualitative or quantitative, and how long-term effects would actually be assessed. I also became more aware of issues I might have missed in my own proposal, especially accessibility, recruitment, and whether scientific materials should be reviewed by healthcare professionals. Reviewing someone else’s work ended up making me much more critical of my own.</p>
+</div>
+</div>
+</article>
+<article class="artifact-card">
+<div class="artifact-topline"><span class="artifact-label">Artifact</span></div>
+<h4>Science Communication Podcast</h4>
+<div class="artifact-summary">
+<p>Working in a group, we produced a podcast episode that communicated a science topic through audio rather than a traditional written assignment or presentation. That meant thinking about pacing, tone, transitions, how much background a listener needs, and how to keep a conversation clear without relying on slides or figures.</p>
+</div>
+<div class="artifact-media">
+<audio controls="" preload="metadata" style="width:100%;">
+<source src="portfolio-media-c91234a96f69b628.mp3" type="audio/mpeg"/>
+</audio>
+</div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>What stood out to me</b>
+<p>The podcast showed me how different communication feels when the audience cannot see the structure in front of them. In a paper, a reader can reread a sentence or look back at a figure. In audio, the explanation has to make sense as it is heard. That pushed me to be more deliberate about sequencing ideas and using simpler transitions without making the science feel oversimplified. It also reinforced that being scientifically accurate and being easy to follow are two separate things, and good communication needs both.</p>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+<div class="course-card">
+<div class="course-head">
+<div class="left">
+<div><h3>Academic Integrity and Professionalism</h3><div class="meta-line">Dr. Thomas Drysdale &amp; Dr. Timothy Wilson · In-person · 4 weeks</div></div>
+</div>
+<div class="chevron">＋</div>
+</div>
+<div class="course-body">
+<p class="course-desc">This course pushed me to think about integrity as something that has to be practiced before a major problem happens. Through cases involving consent, retractions, AI, and professional responsibility, I started to see how small decisions can build into larger consequences for participants, researchers, institutions, and public trust.</p>
+<h4 class="mini-h">Learning Objectives</h4>
+<ul class="obj-list">
+<li>Recognize ethical and professional concerns early</li>
+<li>Think through responsibility across researchers, trainees, supervisors, and institutions</li>
+<li>Apply integrity principles to emerging issues such as AI-enabled research misconduct</li>
+</ul>
+<h4 class="mini-h artifact-section-title">Selected Artifacts</h4>
+<div class="artifact-stack">
+<article class="artifact-card">
+<div class="artifact-topline"><span class="artifact-label">Artifact</span></div>
+<h4>Research Ethics Scenario: Secondary Use of DNA Samples</h4>
+<div class="artifact-summary">
+<p>Our group worked through a case where DNA collected for breast-cancer research was being used in an unrelated neurology study and the original consent language was unclear. We had to decide what the graduate student, postdoctoral researcher, supervisor, and institution were each responsible for doing.</p>
+</div>
+<div class="artifact-carousel" data-carousel="3"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-6b3075d0517babf4.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-02745af13b34a0ba.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="Assignment page 3" loading="lazy" src="portfolio-media-9d983fbdb7c77e93.jpg"/></div><div class="carousel-controls"><button aria-label="Previous assignment page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 3</span><button aria-label="Next assignment page" class="carousel-btn next" type="button">›</button></div></div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>How it changed my thinking</b>
+<p>The turning point for me came when our group discussed whether the concern still mattered if the work was never published. At first, it was easy to think about ethics in terms of consequences such as a retraction or getting caught. The discussion made me realize that the responsibility exists before any of that happens. If participant consent is unclear, staying silent can still allow harm or misuse to continue. That made integrity feel much less like following rules after the fact and much more like being willing to raise uncomfortable questions early, even when doing so would be easier to avoid.</p>
+</div>
+</div>
+</article>
+<article class="artifact-card">
+<div class="artifact-topline"><span class="artifact-label">Artifact</span></div>
+<h4>AI-Enabled Research Misconduct</h4>
+<div class="artifact-summary">
+<p>I developed a hypothetical example showing how generative AI could be used to fabricate a believable biomedical dataset, then designed a countermeasure focused on mandatory data-provenance verification. The proposed system would require evidence such as raw data, recruitment records, metadata, and dataset version histories before peer review.</p>
+</div>
+<div class="artifact-carousel" data-carousel="4"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-c7aab37d10d78163.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-e165caf987184d7b.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="Assignment page 3" loading="lazy" src="portfolio-media-fecb934e03ec90db.jpg"/></div><div class="carousel-controls"><button aria-label="Previous assignment page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 3</span><button aria-label="Next assignment page" class="carousel-btn next" type="button">›</button></div></div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>Why it mattered to me</b>
+<p>This assignment changed how I thought about AI misconduct because it moved the problem beyond obvious fake writing or sloppy fabricated numbers. If AI-generated data become more realistic, simply asking reviewers to “spot the fake” will become less reliable. The stronger question is whether the data can be traced back to real research activity. That shifted my thinking from detection based on appearance to prevention based on evidence and process. It also made me think more carefully about how policies can respond to new technology without treating every use of AI as misconduct.</p>
+</div>
+</div>
+</article>
+<article class="artifact-card">
+<div class="artifact-topline"><span class="artifact-label">Artifact</span></div>
+<h4>Retraction Watch and Scientific Integrity</h4>
+<div class="artifact-summary">
+<p>I examined why papers are retracted, looked closely at the retraction of the visfatin paper, considered how stronger replication and transparency could have prevented the problem, and compared that case with an example where researchers proactively corrected the scientific record after discovering contamination.</p>
+</div>
+<div class="artifact-carousel" data-carousel="5"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-8da679e6f84ff2c6.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-6375a95ba84c638c.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="Assignment page 3" loading="lazy" src="portfolio-media-8cf404f357e97199.jpg"/></div><div class="carousel-controls"><button aria-label="Previous assignment page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 3</span><button aria-label="Next assignment page" class="carousel-btn next" type="button">›</button></div></div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>How it changed my thinking</b>
+<p>Before this assignment, I associated retractions mainly with deliberate misconduct. Looking at these cases made that view much more nuanced. A paper can be retracted because a central result is not reproducible even when intentional deception is not established. At the same time, the way researchers respond to an error can itself demonstrate integrity. The example of researchers independently rechecking samples and correcting the record showed me that admitting a mistake is not the opposite of scientific integrity; sometimes it is one of the clearest examples of it.</p>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+<div class="course-card">
+<div class="course-head">
+<div class="left">
+<div><h3>Science Policy</h3><div class="meta-line">Dr. Alysha Croker · In-person · 4 weeks</div></div>
+</div>
+<div class="chevron">＋</div>
+</div>
+<div class="course-body">
+<p class="course-desc">This course put us into policy teams and asked us to work through a real Canadian health problem from the problem definition all the way to implementation. My group focused on pediatric drug access in Canada. The project became much more complicated as we moved from identifying gaps to thinking about regulators, researchers, industry, patients, evidence standards, implementation risks, and the unintended consequences of policy changes.</p>
+<h4 class="mini-h">Learning Objectives</h4>
+<ul class="obj-list">
+<li>Frame a national health problem using evidence and policy context</li>
+<li>Develop realistic policy options using government levers</li>
+<li>Plan stakeholder engagement, change management, implementation, and risk mitigation</li>
+</ul>
+<h4 class="mini-h artifact-section-title">Selected Artifacts</h4>
+<div class="artifact-stack">
+<article class="artifact-card">
+<div class="artifact-topline"><span class="artifact-label">Artifact</span></div>
+<h4>Challenges in Pediatric Access to Drugs</h4>
+<div class="artifact-summary">
+<p>Our group mapped the major reasons children in Canada can struggle to access appropriately studied and formulated medications. We looked at off-label prescribing, the difficulty of conducting pediatric research, physiological and ethical concerns, regulatory gaps compared with the United States and Europe, and barriers involving age-appropriate formulations and equitable access.</p>
+</div>
+<div class="artifact-carousel" data-carousel="6"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-653f37c56af421c7.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-5e5f9a650d614c3e.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="Assignment page 3" loading="lazy" src="portfolio-media-f3954178b40e496f.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 4</div><img alt="Assignment page 4" loading="lazy" src="portfolio-media-5df001376f025c54.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 5</div><img alt="Assignment page 5" loading="lazy" src="portfolio-media-0cfdf73738c66022.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 6</div><img alt="Assignment page 6" loading="lazy" src="portfolio-media-e9a052fa04b2988d.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 7</div><img alt="Assignment page 7" loading="lazy" src="portfolio-media-f4e4210d7541f87b.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 8</div><img alt="Assignment page 8" loading="lazy" src="portfolio-media-4864dfff6ca98932.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 9</div><img alt="Assignment page 9" loading="lazy" src="portfolio-media-13405429ffd7cd92.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 10</div><img alt="Assignment page 10" loading="lazy" src="portfolio-media-9e4a07ab5ba27e5d.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 11</div><img alt="Assignment page 11" loading="lazy" src="portfolio-media-10350711f74b4353.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 12</div><img alt="Assignment page 12" loading="lazy" src="portfolio-media-7f4748f58dcc9c89.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 13</div><img alt="Assignment page 13" loading="lazy" src="portfolio-media-9e9aef58873bfbaf.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 14</div><img alt="Assignment page 14" loading="lazy" src="portfolio-media-733161a0546557b3.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 15</div><img alt="Assignment page 15" loading="lazy" src="portfolio-media-0c0f32fe429a56de.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 16</div><img alt="Assignment page 16" loading="lazy" src="portfolio-media-99c915b587f36525.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 17</div><img alt="Assignment page 17" loading="lazy" src="portfolio-media-0da726230fee5dca.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 18</div><img alt="Assignment page 18" loading="lazy" src="portfolio-media-f6166a7904b45c7f.jpg"/></div><div class="carousel-controls"><button aria-label="Previous assignment page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 18</span><button aria-label="Next assignment page" class="carousel-btn next" type="button">›</button></div></div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>Why I chose it</b>
+<p>I chose this artifact because it shows where our policy work started: understanding that the problem was not simply “Canada needs more pediatric trials.” The barriers were connected. Smaller pediatric populations make studies harder, companies face different incentives, children need additional ethical protections, and delaying access can also cause harm. That complexity forced me to stop treating regulation as a simple yes-or-no decision and start thinking about how evidence, incentives, safety, access, and feasibility have to be balanced together.</p>
+</div>
+</div>
+</article>
+<article class="artifact-card">
+<div class="artifact-topline"><span class="artifact-label">Artifact</span></div>
+<h4>Pediatric HTA Reform and Engagement Strategy</h4>
+<div class="artifact-summary">
+<p>This work explored reforms to how pediatric drugs are evaluated for funding in Canada. It considered child-specific outcomes, caregiver burden, developmental trajectories, equity, national coordination, patient and caregiver engagement, and the use of policy levers such as information programs, grants and contributions, and regulation.</p>
+</div>
+<div class="artifact-carousel" data-carousel="7"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-7464784c263a26f4.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-e56ae5e427cb3116.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="Assignment page 3" loading="lazy" src="portfolio-media-76eb0777bb170628.jpg"/></div><div class="carousel-controls"><button aria-label="Previous assignment page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 3</span><button aria-label="Next assignment page" class="carousel-btn next" type="button">›</button></div></div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>How it changed my thinking</b>
+<p>This assignment made stakeholder engagement feel much more concrete. It is easy to write that patients, caregivers, clinicians, regulators, and industry should all be “consulted,” but meaningful engagement requires deciding what role each group actually has, what they may resist, and how their input changes the policy. I also started to see that a framework built around adults can unintentionally undervalue pediatric treatments because it misses lifetime effects and the burden carried by families. That pushed me to think about equity not as an extra section added at the end, but as something that should shape the criteria used to make the decision in the first place.</p>
+</div>
+</div>
+</article>
+<article class="artifact-card">
+<div class="artifact-topline"><span class="artifact-label">Artifact</span></div>
+<h4>Final Pediatric Drug Policy Strategy</h4>
+<div class="artifact-summary">
+<p>Our final strategy brought the policy work together by considering pediatric evidence gaps, stakeholder change management, reviewer capacity, international knowledge sharing, inconsistent interpretation of pediatric evidence, and patient-safety safeguards. The goal was to create a more flexible pediatric review approach without lowering the standard of evidence or safety.</p>
+</div>
+<div class="artifact-carousel" data-carousel="8"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-f71b4b24b0364bc0.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-b12bb7b8a043f302.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="Assignment page 3" loading="lazy" src="portfolio-media-559757c18e982406.jpg"/></div><div class="carousel-controls"><button aria-label="Previous assignment page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 3</span><button aria-label="Next assignment page" class="carousel-btn next" type="button">›</button></div></div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>What I took away from it</b>
+<p>This was the assignment that most clearly showed me why policy solutions rarely stay simple. Early in the project, stronger pediatric-data requirements sounded like the obvious answer. By the end, I understood that a policy can create new barriers if the system does not have the capacity, expertise, incentives, or safeguards to support it. The final strategy forced us to think about how a change would actually be adopted, who would need to change their behaviour, what could go wrong, and how we would respond. I came away much more comfortable with the idea that a good policy is not necessarily the most ideal solution on paper; it is one that can survive contact with the system around it.</p>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="term-view" id="term-fall"><div class="fall-course-list"><div class="course-card"><div class="course-head"><div class="left"><div><h3>Ethical Research Practices</h3><div class="meta-line">Fall 2026</div></div></div><div class="chevron">＋</div></div><div class="course-body"><p class="course-desc">This course explored the responsibilities researchers have toward human participants and animals, including ethical oversight, the 3Rs and the evaluation of research proposals.</p><h4 class="mini-h">Learning Objectives</h4><ul class="obj-list"><li>Apply ethical principles to basic and clinical research</li><li>Understand human and animal research oversight</li><li>Evaluate ethical cases and propose safeguards</li></ul><h4 class="mini-h artifact-section-title">Selected Artifacts</h4><div class="artifact-stack"><article class="artifact-card"><div class="artifact-topline"><span class="artifact-label">Artifact</span></div><h4>Opinion Paper on Animal Ethics</h4><div class="artifact-summary"><p>I examined whether greater public understanding would increase support for animal research, considering transparency, oversight and limitations in translating animal studies to humans.</p></div><div class="artifact-carousel"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-929ad36664779dd4.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-3b2b343615964a80.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="Assignment page 3" loading="lazy" src="portfolio-media-add6ffccef901f51.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 4</div><img alt="Assignment page 4" loading="lazy" src="portfolio-media-83bbb3debf08fe7e.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 5</div><img alt="Assignment page 5" loading="lazy" src="portfolio-media-a2390ddeeca2b960.jpg"/></div><div class="carousel-controls"><button aria-label="Previous page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 5</span><button aria-label="Next page" class="carousel-btn next" type="button">›</button></div></div><div class="artifact-reflection"><div class="spark">✦</div><div><b>Why I chose it</b><p>I chose this assignment because it captures one of the biggest changes in my thinking this term. I initially struggled to accept that animals could be harmed for research when they cannot consent. Looking at different ethical perspectives helped me recognize that potential benefits alone are not enough to justify a study, but that rejecting all animal research also overlooks its possible value. Learning about replacement, reduction, and refinement made me see how ethical responsibility can shape the design of an experiment from the beginning. I now think more carefully about whether an approach is necessary, whether alternatives exist, and how harm can be minimized. This assignment represents my ability to reconsider my own position and defend a more balanced view without ignoring the concerns that led me to question animal research in the first place.</p></div></div></article><article class="artifact-card"><div class="artifact-topline"><span class="artifact-label">Artifact</span></div><h4>Community Research Ethics Case Study</h4><div class="artifact-summary"><p>I evaluated a proposed study of food support services, focusing on voluntary participation, confidentiality and informed consent.</p></div><div class="artifact-carousel"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-d54619f7bc3bf5a5.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-cbc4b4e47d49570e.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="Assignment page 3" loading="lazy" src="portfolio-media-be064444df15126b.jpg"/></div><div class="carousel-controls"><button aria-label="Previous page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 3</span><button aria-label="Next page" class="carousel-btn next" type="button">›</button></div></div><div class="artifact-reflection"><div class="spark">✦</div><div><b>Why I chose it</b><p>I chose this assignment because it showed me how ethical concerns can arise even in research intended to help a community. In this case, people depended on the organization for food support, so being approached by staff or offered a grocery gift card could affect how freely they felt they could decline. I had to consider the situation from the participant's perspective rather than simply assuming that providing a consent form made participation voluntary. Developing safeguards, such as separating recruitment from service delivery and limiting access to individual responses, helped me turn ethical principles into practical decisions. This is especially relevant to my interest in addressing barriers to healthcare and community support, where the people we hope to help may also be particularly vulnerable to the way research is conducted.</p></div></div></article><article class="artifact-card"><div class="artifact-topline"><span class="artifact-label">Artifact</span></div><h4>Three Minute Presentation</h4><div class="artifact-summary"><p>A short video presentation submitted for the ethics course.</p></div><video controls="" preload="metadata" src="ethics-presentation.mp4" style="width:100%;border-radius:12px"></video><div class="artifact-reflection"><div class="spark">✦</div><div><b>Why I chose it</b><p>I chose to include this presentation because being able to explain an ethical issue is different from being able to recognize one in writing. A short presentation requires me to decide which considerations are most important and explain them without losing the complexity of the issue. This is a useful complement to my written assignments because ethical research also depends on being able to communicate concerns to colleagues and explain the reasoning behind a decision. I want to continue developing the confidence to do this clearly, especially when others may approach the same issue from a different perspective.</p></div></div></article></div><h4 class="mini-h">Course Reflection</h4><p class="course-desc">I moved away from viewing ethical decisions as simply right or wrong. Comparing ethical perspectives helped me recognize the importance of safeguards, competing interests and uncertainty. I want to carry this habit of questioning my assumptions and applying feedback into future research.</p></div></div><div class="course-card"><div class="course-head"><div class="left"><div><h3>Designing, Analyzing, and Interpreting Medical Science Research</h3><div class="meta-line">Dr. Martin Duennwald · Fall 2026</div></div></div><div class="chevron">＋</div></div><div class="course-body"><p class="course-desc">This course focused on experimental design, clinical trials, reproducibility and choosing methods that match a research question.</p><h4 class="mini-h">Learning Objectives</h4><ul class="obj-list"><li>Evaluate study designs and experimental controls</li><li>Select appropriate experimental and statistical methods</li><li>Recognize threats to reproducibility and interpretation</li></ul><h4 class="mini-h artifact-section-title">Selected Artifacts</h4><div class="artifact-stack"><article class="artifact-card"><div class="artifact-topline"><span class="artifact-label">Artifact</span></div><h4>Clinical Trial Summaries</h4><div class="artifact-summary"><p>I compared trials of edaravone and tofersen for ALS, explaining their methods, outcomes and limitations for readers with a science background.</p></div><div class="artifact-carousel"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-15b638049559ef66.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-97b560069e719128.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="Assignment page 3" loading="lazy" src="portfolio-media-e3748efda1a24c60.jpg"/></div><div class="carousel-controls"><button aria-label="Previous page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 3</span><button aria-label="Next page" class="carousel-btn next" type="button">›</button></div></div><div class="artifact-reflection"><div class="spark">✦</div><div><b>Why I chose it</b><p>I chose these summaries because comparing two treatments for ALS helped me understand why the outcome researchers choose matters just as much as the treatment being tested. Edaravone slowed functional decline in a specific patient population, whereas tofersen affected biological markers without demonstrating a significant improvement in its primary functional outcome during the initial trial. This distinction challenged me to look beyond whether a result was statistically significant and ask what it actually meant for patients. Explaining both trials to readers with a general science background also required me to connect the biological rationale, study design, and clinical findings without overstating the evidence. I can apply this approach to future research and to my capstone by considering whether reported improvements translate into outcomes that matter in people's everyday lives.</p></div></div></article><article class="artifact-card"><div class="artifact-topline"><span class="artifact-label">Artifact</span></div><h4>Critical Evaluation of an ALS Stem Cell Study</h4><div class="artifact-summary"><p>I evaluated the rationale for a stem cell treatment, the retrospective comparison group and possible selection bias and confounding.</p></div><div class="artifact-carousel"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-709a1935480b9994.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-05ca100a4fdafaed.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="Assignment page 3" loading="lazy" src="portfolio-media-5504fda0a345b005.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 4</div><img alt="Assignment page 4" loading="lazy" src="portfolio-media-f022872c0e1f0b48.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 5</div><img alt="Assignment page 5" loading="lazy" src="portfolio-media-7ace280175fd9e5b.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 6</div><img alt="Assignment page 6" loading="lazy" src="portfolio-media-bf0ffbf683169514.jpg"/></div><div class="carousel-controls"><button aria-label="Previous page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 6</span><button aria-label="Next page" class="carousel-btn next" type="button">›</button></div></div><div class="artifact-reflection"><div class="spark">✦</div><div><b>Why I chose it</b><p>I chose this assignment because it challenged how quickly I accepted a convincing numerical result. The large survival difference between treated patients and the reference group initially seemed like strong evidence that the treatment worked. Examining the retrospective design, however, made me question whether the groups were truly comparable. Patients who could pay for an experimental treatment might differ in financial resources, health status, or other characteristics that influence survival. I also had to consider whether the earlier laboratory evidence was sufficient to justify testing the treatment in humans. This experience helped me connect experimental design with clinical interpretation and recognize that a promising finding is not necessarily proof of effectiveness. I now try to identify what evidence is missing before deciding how much confidence to place in a conclusion.</p></div></div></article></div><h4 class="mini-h">Course Reflection</h4><p class="course-desc">I became more comfortable with uncertainty and learned to ask what a conclusion is built on rather than how convincing it sounds. My next goal is to apply the same skepticism to statistical choices by comparing different analyses of the same data.</p></div></div><div class="course-card"><div class="course-head"><div class="left"><div><h3>Data Science</h3><div class="meta-line">Dr. Greg Gloor · Fall 2026</div></div></div><div class="chevron">＋</div></div><div class="course-body"><p class="course-desc">This course develops statistical intuition and reproducible analysis using R, with topics including probability, compositional data and machine learning.</p><h4 class="mini-h">Learning Objectives</h4><ul class="obj-list"><li>Develop reproducible analytical workflows</li><li>Understand statistical assumptions and multivariate data</li><li>Critically evaluate quantitative claims</li></ul><h4 class="mini-h artifact-section-title">Selected Artifacts</h4><div class="artifact-stack"><article class="artifact-card"><div class="artifact-topline"><span class="artifact-label">Artifact</span></div><h4>Critical Appraisal of Microbiome Research</h4><div class="artifact-summary"><p>I examined a study linking Fusobacterium nucleatum to colorectal cancer, considering effect size, confounding, alternative explanations and the evidence needed to establish causation.</p></div><iframe loading="lazy" src="data-science-assignment.html" style="width:100%;height:650px;border:1px solid #ddd;border-radius:12px" title="Data science assignment"></iframe><div class="artifact-reflection"><div class="spark">✦</div><div><b>Why I chose it</b><p>I chose this assignment because it demonstrates how my understanding of statistics is beginning to change the way I read scientific papers. The original study reported a roughly 415-fold difference in bacterial abundance between colorectal tumour tissue and nearby normal tissue, but an independent replication reported a much smaller difference. Comparing the studies made me consider detection methods, sample characteristics, and the reliability of effect sizes rather than relying on statistical significance alone. I also had to question whether the bacteria contributed to cancer development or simply grew more readily in the tumour environment. This helped me connect statistical reasoning with biological interpretation and recognize the importance of independent replication. It is a skill I want to carry into my own analyses, where I need to question assumptions and communicate what the data can and cannot support.</p></div></div></article></div><h4 class="mini-h">Course Reflection</h4><p class="course-desc">I want to develop the ability to question statistical methods rather than accepting an impressive result at face value. Learning to document analysis and examine assumptions connects directly to my earlier work on reproducibility and research design.</p></div></div></div></div>
+<div class="term-view" id="term-winter">
+<div class="placeholder-card">
+<div class="num-badge outline">＋</div>
+<h4>Winter 2027 courses coming soon</h4>
+<p>This term has not started yet. I will add the courses and artifacts here as the term progresses.</p>
+</div>
+</div>
+</section>
+<!-- ROTATIONS -->
+<section class="view" id="view-seminars">
+<h2 class="title">Seminars</h2>
+<p class="lede">Explore the seminars and workshops that have helped me develop my interdisciplinary, professional, and scientific communication skills throughout the program.</p>
+<div class="term-tabs"><div class="term-tab active" data-term="summer">Summer 2026</div><div class="term-tab" data-term="fall">Fall 2026</div></div><div class="term-view active" id="seminar-term-summer"><div class="card seminar-overview">
+<h3 class="mini-h" style="font-size:14px;">Interdisciplinary Skill Development</h3>
+<p>The seminars were built around discussion, reflection, and practical activities rather than a traditional lecture format. The topics connected directly with the rest of the program because they gave me tools I could use in group projects, policy work, research, and the capstone.</p>
+</div><div class="seminar-grid">
+<article class="seminar-card"><span class="seminar-num">01</span><h4>CliftonStrengths &amp; Self-Assessment</h4><p>I used my CliftonStrengths results to think more deliberately about how I approach problems, structure my work, respond to competition, and contribute to teams.</p></article>
+<article class="seminar-card"><span class="seminar-num">02</span><h4>Wicked Problems</h4><p>We practiced looking at problems with many interacting causes, stakeholders, and competing priorities instead of immediately searching for one simple solution.</p></article>
+<article class="seminar-card"><span class="seminar-num">03</span><h4>Literature Reviews, Citations &amp; Synthesis</h4><p>This session focused on moving beyond collecting sources and toward actually connecting evidence, comparing findings, and building a clear argument across literature.</p></article>
+<article class="seminar-card"><span class="seminar-num">04</span><h4>Teamwork &amp; Interdisciplinary Collaboration</h4><p>We looked at how different strengths, experiences, and ways of thinking can help a group, while also creating challenges that need to be managed openly.</p></article>
+<article class="seminar-card"><span class="seminar-num">05</span><h4>Difficult Conversations</h4><p>This seminar pushed me to think about my tendency to avoid confrontation and how addressing a concern early can prevent a small issue from becoming harder to resolve later.</p></article>
+<article class="seminar-card"><span class="seminar-num">06</span><h4>Reflection &amp; Personal Action Planning</h4><p>I used reflection across the term to identify where my thinking had changed and then turn those observations into specific areas I want to keep developing.</p></article>
+</div><div class="seminar-highlights">
+<h3 class="mini-h" style="font-size:14px;">Seminars That Stood Out to Me</h3>
+<div class="featured-project seminar-reflection">
+<div class="fp-kicker">Highlighted Seminar</div>
+<h4>CliftonStrengths</h4>
+<div class="artifact-summary">
+<p>This seminar gave me a chance to look at how my strongest traits show up in the way I work, solve problems, and contribute to a team. My Top 5 were Restorative, Competition, Discipline, Individualisation, and Analytical.</p>
+</div>
+<div class="strengths-grid seminar-strengths">
+<div class="strength-card restorative">
+<span class="strength-rank">01</span>
+<h5>Restorative</h5>
+<p>I naturally look for what is not working and how it can be improved.</p>
+</div>
+<div class="strength-card competition">
+<span class="strength-rank">02</span>
+<h5>Competition</h5>
+<p>I am motivated by measurable progress and by pushing myself to improve.</p>
+</div>
+<div class="strength-card discipline">
+<span class="strength-rank">03</span>
+<h5>Discipline</h5>
+<p>I work best when I can create structure, routines, and clear steps.</p>
+</div>
+<div class="strength-card individualisation">
+<span class="strength-rank">04</span>
+<h5>Individualisation</h5>
+<p>I pay attention to what makes people different and how those differences can help a group.</p>
+</div>
+<div class="strength-card analytical">
+<span class="strength-rank">05</span>
+<h5>Analytical</h5>
+<p>I like to understand the evidence, patterns, and reasons behind a decision before accepting it.</p>
+</div>
+</div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>Why it stood out to me</b>
+<p>What I liked most about this seminar was that the results felt recognizable in the way I already approach school, work, and group projects. Restorative and Analytical explain why I tend to notice problems quickly and want to understand what is causing them, while Discipline reflects how much I rely on structure to stay on top of competing responsibilities. Individualisation also helped me think more carefully about teamwork because people do not all contribute in the same way. Seeing these strengths together gave me a better language for understanding both what I bring to a group and where I need to be careful, especially making sure that Competition does not become more important than collaboration.</p>
+</div>
+</div>
+</div>
+<div class="featured-project seminar-reflection">
+<div class="fp-kicker">Highlighted Seminar</div>
+<h4>Difficult Conversations</h4>
+<div class="artifact-summary">
+<p>This seminar focused on why difficult conversations are easy to avoid, how delaying them can make problems worse, and how clear communication can help people address concerns earlier and more respectfully.</p>
+</div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>How it connected with me</b>
+<p>The part that stayed with me most was hearing about the speaker's experience working in the emergency department. In that setting, difficult conversations are not abstract. People may be stressed, scared, frustrated, or receiving information they did not expect, and avoiding a conversation can have real consequences. That example connected with me because it made the skill feel much more practical. I have often been someone who would rather avoid confrontation if I think it might create tension, but his experience showed me that being willing to address something directly can actually be the more respectful and helpful choice. I started to think less about a difficult conversation as creating conflict and more about preventing confusion, unresolved problems, or resentment from building over time.</p>
+</div>
+</div>
+</div>
+<div class="featured-project seminar-reflection">
+<div class="fp-kicker">Highlighted Seminar</div>
+<h4>Wicked Problems</h4>
+<div class="artifact-summary">
+<p>The wicked-problems seminar introduced a way of approaching issues that are shaped by multiple causes, different stakeholders, and trade-offs that cannot be eliminated completely.</p>
+</div>
+<div class="artifact-reflection">
+<div class="spark">✦</div>
+<div>
+<b>How it changed my thinking</b>
+<p>Before this seminar, I was much more likely to judge a solution by how well it fixed the problem directly in front of me. Mapping stakeholders and unintended consequences made me realize that solving one part of a system can create a new problem somewhere else. I carried that mindset into the pediatric drug-access policy project and into our capstone, where the biology is only one part of a much larger system. I now spend more time asking who gains, who carries the cost, what assumptions a solution depends on, and what could happen after the first intended effect.</p>
+</div>
+</div>
+</div>
+</div></div><div class="term-view" id="seminar-term-fall"><div class="course-card"><div class="course-head"><div class="left"><div><h3>Career Development and Communication Skills</h3><div class="meta-line">Dr. Nica Borradaile · Fall 2026</div></div></div><div class="chevron">＋</div></div><div class="course-body"><p class="course-desc">The fall workshops build on science communication through levels of evidence, constructive feedback and short presentations of biomedical research. Career development activities continue in winter.</p><h4 class="mini-h">Learning Objectives</h4><ul class="obj-list"><li>Recognize the strength and limits of different levels of evidence</li><li>Communicate complex research accurately and simply</li><li>Reflect constructively on presentations and feedback</li></ul><h4 class="mini-h artifact-section-title">Selected Artifacts</h4><div class="artifact-stack"><article class="artifact-card"><div class="artifact-topline"><span class="artifact-label">Artifact</span></div><h4>Seminar Passport</h4><div class="artifact-summary"><p>I selected six seminars and workshops spanning biomedical research, public health policy and scientific writing.</p></div><div class="artifact-carousel"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="Assignment page 1" loading="lazy" src="portfolio-media-b004abfe4170647a.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="Assignment page 2" loading="lazy" src="portfolio-media-75682fdd372b3c78.jpg"/></div><div class="carousel-controls"><button aria-label="Previous page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 2</span><button aria-label="Next page" class="carousel-btn next" type="button">›</button></div></div><div class="artifact-reflection"><div class="spark">✦</div><div><b>Why I chose it</b><p>I chose this assignment because it reflects my effort to learn beyond the research topics I encounter in class. My selection included biomedical lectures, a discussion about policymakers working with ethicists, and scientific writing workshops. These different settings offer opportunities to examine how researchers, policy specialists, and educators communicate knowledge for different purposes. The policy seminar particularly connects with my earlier work on pediatric drug access, where scientific evidence alone was not enough to determine what should be done. Selecting these sessions helped me become more intentional about finding opportunities to broaden my perspective and develop communication skills that I can bring into my own research. The passport documents my planned selection rather than claiming that I attended every session.</p></div></div></article><article class="artifact-card"><div class="artifact-topline"><span class="artifact-label">Artifact</span></div><h4>Science Communication Video</h4><div class="artifact-summary"><p>A short video submitted as part of the course’s scientific communication activities.</p></div><video controls="" preload="metadata" src="communication-video.mp4" style="width:100%;border-radius:12px"></video><div class="artifact-reflection"><div class="spark">✦</div><div><b>Why I chose it</b><p>I chose this video because it gives me a way to reflect on how I communicate research when I have limited time. In the summer, I learned to adapt information to different audiences; this assignment builds on that by requiring me to prioritize the central message and communicate it accurately. A short explanation can easily make a finding sound more definitive than the evidence allows, so deciding what context to retain is an important part of the process. I want to become more comfortable explaining complex ideas in a way that is accessible without sacrificing accuracy, and to use feedback on my presentations to identify where my explanations could be clearer.</p></div></div></article></div><h4 class="mini-h">Course Reflection</h4><p class="course-desc">I want to build on the communication skills I developed in summer by paying closer attention to the strength of the evidence behind a claim and how I present its limitations.</p></div></div></div></section><section class="view" id="view-rotations">
+<h2 class="title">Rotations</h2>
+<p class="lede">My rotations connect practical research skills with basic science and community-based work. Each experience has helped me understand a different part of translating scientific knowledge into meaningful outcomes.</p>
+<div class="subtabs">
+<div class="subtab active" data-sub="lab">Lab Boot Camp</div>
+<div class="subtab" data-sub="partner">Community Partner</div>
+<div class="subtab" data-sub="basic">Basic Science Rotation</div></div>
+<div class="subview active" id="sub-lab">
+<div class="protocol-grid">
+<div class="protocol">
+<div class="num-badge">01</div>
+<h4>Foundations</h4>
+<p>Before running any real experiment, we trained on the core skills every later protocol depended on: lab safety, accurate micropipetting, loading samples into gels, and building a dilution series to construct a standard curve.</p>
+</div>
+<div class="protocol">
+<div class="num-badge">02</div>
+<h4>Nucleic Acids  -  RT-qPCR</h4>
+<p>We cultured and split Rat2 fibroblasts, extracted and purified RNA from vitamin-C-treated versus untreated cells, cleaned up DNA contamination, and converted RNA into stable cDNA. From there we validated our PCR primers against a housekeeping gene, GAPDH, and collagen, before running the main experiment: measuring whether vitamin C increases collagen gene expression.</p>
+<div class="evidence">
+<img alt="At the bench preparing β-actin, GAPDH, and Collagen I qPCR master mixes" src="portfolio-media-ebbc30b53f989b55.jpg"/>
+<div class="cap"><span>Preparing master mixes</span><b>RT-qPCR V</b></div>
+</div>
+</div>
+<div class="protocol">
+<div class="num-badge">03</div>
+<h4>Protein  -  Western Blot</h4>
+<p>We isolated protein from our cells and quantified it with a BCA assay, poured and ran our own SDS-PAGE gel to separate proteins by size, and transferred them to a membrane. We then probed for reference proteins (β-actin and GAPDH) with fluorescent antibodies to compare normalization strategies.</p>
+</div>
+</div>
+</div>
+<div class="subview" id="sub-partner">
+<div class="partner-card">
+<div class="partner-band">
+<div>
+<h3>Learning Disabilities Association, London Region</h3>
+<a href="https://www.ldalondon.ca" rel="noopener" target="_blank">ldalondon.ca</a>
+</div>
+<span class="pill light">Community Rotation</span>
+</div>
+<div class="partner-body">
+<p><strong>Mission:</strong> The attainment of a society in which people with learning disabilities are enabled to reach their potential. It is built on the belief that people with learning disabilities can succeed when coping strategies and accommodations are developed.</p>
+<p>LDALR serves almost 1,000 individuals, families, and professionals each year in the London region, guided by a "Trifecta of Beliefs" approach to student support:</p>
+<div class="trifecta">
+<div><b>Parent / Family</b><span>Home based support and advocacy</span></div>
+<div><b>School</b><span>Classroom accommodations and coordination</span></div>
+<div><b>Community</b><span>Programs, tutoring, and wraparound services</span></div>
+</div>
+<h4 class="mini-h">Programs &amp; Services</h4>
+<div class="prog-list">
+<span class="skill-tag">Academic Tutoring</span>
+<span class="skill-tag">Reading Programs</span>
+<span class="skill-tag">Writing Programs</span>
+<span class="skill-tag">Executive Functioning</span>
+<span class="skill-tag">Pathways to Post Secondary</span>
+<span class="skill-tag">Parent Services</span>
+<span class="skill-tag">Summer Camps</span>
+</div>
+<div class="contact-block">
+            303 Richmond Street, Unit 205, London, ON N6B 2H8<br/>
+            ldainfo@ldalondon.ca  ·  (519) 438-6213 ext. 5<br/>
+            Charitable Registration No. 107605818 RR 0001
+          </div>
+</div>
+</div>
+<div class="card cap-section" style="margin-top:20px"><h3>Project BRIDGE</h3><p><strong>Building Research-Informed Inclusive Development, Guidance, and Education at LDALR</strong></p><p>Our team is exploring how learning disabilities overlap with other neurodevelopmental conditions and how LDALR can better support children with multiple diagnoses. Our goal is to develop practical training recommendations for staff and volunteer tutors that reflect the needs of children and their families.</p><p>So far, we have reviewed research and special education approaches across five Ontario school boards, developed anonymous surveys for parents and volunteer tutors, and received approval through the quality assurance, quality improvement and program evaluation pathway. Next, we plan to bring survey feedback, existing training materials and our environmental scan together to develop recommendations with LDALR.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:20px"><figure style="margin:0"><img src="research-assets-community-team-photo.jpg" alt="Our team at the LDALR office" loading="lazy" style="width:100%;height:340px;object-fit:contain;background:#f4f2ee;border-radius:12px"><figcaption style="margin-top:8px">Our team at the LDALR office.</figcaption></figure><figure style="margin:0"><img src="research-assets-community-presentation-photo.jpg" alt="Our team presenting Project BRIDGE" loading="lazy" style="width:100%;height:340px;object-fit:contain;background:#f4f2ee;border-radius:12px"><figcaption style="margin-top:8px">Our Project BRIDGE midyear presentation.</figcaption></figure></div></div><div class="card cap-section" style="margin-top:20px"><h3>Community Rotation Midyear Presentation</h3><p>Our presentation shares the progress of Project BRIDGE, including our environmental scan, survey development, ethics process and plans for the next term.</p><div class="artifact-carousel"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Slide 1</div><img alt="Project BRIDGE slide 1" loading="lazy" src="research-assets-community-slide-01.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 2</div><img alt="Project BRIDGE slide 2" loading="lazy" src="research-assets-community-slide-02.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 3</div><img alt="Project BRIDGE slide 3" loading="lazy" src="research-assets-community-slide-03.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 4</div><img alt="Project BRIDGE slide 4" loading="lazy" src="research-assets-community-slide-04.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 5</div><img alt="Project BRIDGE slide 5" loading="lazy" src="research-assets-community-slide-05.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 6</div><img alt="Project BRIDGE slide 6" loading="lazy" src="research-assets-community-slide-06.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 7</div><img alt="Project BRIDGE slide 7" loading="lazy" src="research-assets-community-slide-07.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 8</div><img alt="Project BRIDGE slide 8" loading="lazy" src="research-assets-community-slide-08.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 9</div><img alt="Project BRIDGE slide 9" loading="lazy" src="research-assets-community-slide-09.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 10</div><img alt="Project BRIDGE slide 10" loading="lazy" src="research-assets-community-slide-10.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 11</div><img alt="Project BRIDGE slide 11" loading="lazy" src="research-assets-community-slide-11.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 12</div><img alt="Project BRIDGE slide 12" loading="lazy" src="research-assets-community-slide-12.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 13</div><img alt="Project BRIDGE slide 13" loading="lazy" src="research-assets-community-slide-13.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 14</div><img alt="Project BRIDGE slide 14" loading="lazy" src="research-assets-community-slide-14.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 15</div><img alt="Project BRIDGE slide 15" loading="lazy" src="research-assets-community-slide-15.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 16</div><img alt="Project BRIDGE slide 16" loading="lazy" src="research-assets-community-slide-16.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 17</div><img alt="Project BRIDGE slide 17" loading="lazy" src="research-assets-community-slide-17.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 18</div><img alt="Project BRIDGE slide 18" loading="lazy" src="research-assets-community-slide-18.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 19</div><img alt="Project BRIDGE slide 19" loading="lazy" src="research-assets-community-slide-19.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 20</div><img alt="Project BRIDGE slide 20" loading="lazy" src="research-assets-community-slide-20.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 21</div><img alt="Project BRIDGE slide 21" loading="lazy" src="research-assets-community-slide-21.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 22</div><img alt="Project BRIDGE slide 22" loading="lazy" src="research-assets-community-slide-22.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 23</div><img alt="Project BRIDGE slide 23" loading="lazy" src="research-assets-community-slide-23.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 24</div><img alt="Project BRIDGE slide 24" loading="lazy" src="research-assets-community-slide-24.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 25</div><img alt="Project BRIDGE slide 25" loading="lazy" src="research-assets-community-slide-25.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 26</div><img alt="Project BRIDGE slide 26" loading="lazy" src="research-assets-community-slide-26.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 27</div><img alt="Project BRIDGE slide 27" loading="lazy" src="research-assets-community-slide-27.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 28</div><img alt="Project BRIDGE slide 28" loading="lazy" src="research-assets-community-slide-28.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 29</div><img alt="Project BRIDGE slide 29" loading="lazy" src="research-assets-community-slide-29.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 30</div><img alt="Project BRIDGE slide 30" loading="lazy" src="research-assets-community-slide-30.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 31</div><img alt="Project BRIDGE slide 31" loading="lazy" src="research-assets-community-slide-31.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 32</div><img alt="Project BRIDGE slide 32" loading="lazy" src="research-assets-community-slide-32.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 33</div><img alt="Project BRIDGE slide 33" loading="lazy" src="research-assets-community-slide-33.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 34</div><img alt="Project BRIDGE slide 34" loading="lazy" src="research-assets-community-slide-34.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 35</div><img alt="Project BRIDGE slide 35" loading="lazy" src="research-assets-community-slide-35.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 36</div><img alt="Project BRIDGE slide 36" loading="lazy" src="research-assets-community-slide-36.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 37</div><img alt="Project BRIDGE slide 37" loading="lazy" src="research-assets-community-slide-37.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 38</div><img alt="Project BRIDGE slide 38" loading="lazy" src="research-assets-community-slide-38.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 39</div><img alt="Project BRIDGE slide 39" loading="lazy" src="research-assets-community-slide-39.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 40</div><img alt="Project BRIDGE slide 40" loading="lazy" src="research-assets-community-slide-40.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 41</div><img alt="Project BRIDGE slide 41" loading="lazy" src="research-assets-community-slide-41.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 42</div><img alt="Project BRIDGE slide 42" loading="lazy" src="research-assets-community-slide-42.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 43</div><img alt="Project BRIDGE slide 43" loading="lazy" src="research-assets-community-slide-43.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 44</div><img alt="Project BRIDGE slide 44" loading="lazy" src="research-assets-community-slide-44.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 45</div><img alt="Project BRIDGE slide 45" loading="lazy" src="research-assets-community-slide-45.jpg"></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Slide 46</div><img alt="Project BRIDGE slide 46" loading="lazy" src="research-assets-community-slide-46.jpg"></div><div class="carousel-controls"><button aria-label="Previous page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 46</span><button aria-label="Next page" class="carousel-btn next" type="button">›</button></div></div></div></div>
+<div class="subview" id="sub-basic"><div class="partner-card"><div class="partner-band"><div><h3>Morton Lab</h3><p>Manual Segmentation of the Substantia Nigra (ManSeg)</p></div></div><div class="partner-body"><h3>Our initiative</h3><p>Our basic science rotation contributes to a larger research initiative examining the development of the dopamine-producing regions of the brain during adolescence. The ManSeg workgroup aims to identify the substantia nigra pars compacta (SNc) in individual MRI scans and create reliable manual labels that can support the development of automated segmentation models.</p><h3>Why the substantia nigra matters</h3><p>The SNc is a small region in the midbrain containing dopamine-producing neurons. Dopamine plays a role in movement, learning, motivation and reward. Understanding how this system develops during adolescence could help researchers better understand changes in cognition. Before these questions can be investigated, researchers need a reliable way to locate the structure in each individual.</p><figure class="research-figure"><img alt="Dopamine pathways and the location of the substantia nigra." loading="lazy" src="research-assets-dopamine.jpg"/><figcaption>Dopamine pathways and the location of the substantia nigra. <small>Source: ManSeg workgroup introduction.</small></figcaption></figure><h3>The research challenge</h3><p>The SNc varies in size, shape and position between individuals. Standard brain atlases may not align accurately with each person's anatomy, and conventional MRI does not always reveal clear boundaries. Neuromelanin-sensitive MRI improves contrast in this region, but the bright signal alone does not define the anatomical boundary. Expert manual tracing is time-consuming, making it difficult to scale to larger datasets.</p><figure class="research-figure"><img alt="Conventional MRI compared with neuromelanin-sensitive MRI." loading="lazy" src="research-assets-mri.jpg"/><figcaption>Conventional MRI compared with neuromelanin-sensitive MRI. <small>Source: ManSeg workgroup introduction.</small></figcaption></figure><h3>Our role in the lab</h3><p>We learned to manually trace the SNc in ITK-SNAP using anatomical landmarks, image contrast and a shared segmentation guidebook. We began with the Biogen training dataset, which contains expert neuroradiologist masks for comparison, before moving to the SNIT dataset. Weekly meetings helped us review difficult cases and refine our decisions. We used Dice overlap scores and boundary-distance measures to evaluate agreement and consistency between raters.</p><figure class="research-figure"><img alt="MRI and outlines drawn by two raters." loading="lazy" src="research-assets-masks.jpg"/><figcaption>MRI and outlines drawn by two raters. <small>Source: ManSeg workgroup introduction.</small></figcaption></figure><h3>From manual labels to automated segmentation</h3><div class="compare"><div class="box"><h5>Manual segmentation</h5><p>Create consistent labels on individual MRI scans.</p></div><div class="box"><h5>Model training and validation</h5><p>Use labelled scans to train a neural network and evaluate its predictions on separate scans.</p></div></div><p>A validated model could reduce the time and specialized expertise needed to identify the SNc in future studies. Our contribution is to create the reliable reference labels needed for that process, rather than to claim that an automated model has already been validated.</p><h3>What I learned</h3><p>This rotation helped me understand how much careful human work goes into developing an automated research tool. Small differences in how we identify boundaries can affect the quality of the labels and ultimately what a model learns. Comparing my work with other raters and expert masks taught me to question my own decisions, use feedback to improve consistency and recognize the importance of quality control. It also showed me how neuroscience, imaging and computational methods can work together to make research more feasible on a larger scale.</p></div></div><div class="card cap-section" style="margin-top:20px"><h3>Basic Science Rotation Presentation</h3><p>Our group presentation explains the segmentation workflow, training phases and measures used to assess agreement. The selected slides below are from our working presentation; some contain unfinished image placeholders.</p><div class="artifact-carousel"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="basic-science page 1" loading="lazy" src="research-assets-basic-science-01.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="basic-science page 2" loading="lazy" src="research-assets-basic-science-02.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="basic-science page 3" loading="lazy" src="research-assets-basic-science-03.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 4</div><img alt="basic-science page 4" loading="lazy" src="research-assets-basic-science-04.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 5</div><img alt="basic-science page 5" loading="lazy" src="research-assets-basic-science-05.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 6</div><img alt="basic-science page 6" loading="lazy" src="research-assets-basic-science-06.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 7</div><img alt="basic-science page 7" loading="lazy" src="research-assets-basic-science-07.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 8</div><img alt="basic-science page 8" loading="lazy" src="research-assets-basic-science-08.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 9</div><img alt="basic-science page 9" loading="lazy" src="research-assets-basic-science-09.jpg"/></div><div class="carousel-controls"><button aria-label="Previous page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 9</span><button aria-label="Next page" class="carousel-btn next" type="button">›</button></div></div><p><small>Presentation template: Slidesgo; icons and illustrations credited in the original deck.</small></p></div></div></section>
+<!-- CAPSTONE -->
+<section class="view" id="view-capstone">
+<h2 class="title">Capstone</h2>
+<p class="lede">A year-long interdisciplinary research project that brings together evidence, collaboration and practical recommendations.</p>
+
+<div class="capstone-program-overview">
+<div class="section-kicker">Capstone Project</div>
+<h3>What is the Capstone?</h3>
+<p>
+    The Capstone is a year-long team project that brings together what we learn across the program.
+    Rather than looking at a medical science problem from only one perspective, each team identifies
+    a complex or “wicked” problem and examines it through multiple disciplinary lenses. The project
+    builds throughout the year, with each milestone asking us to refine the problem, gather and
+    synthesize evidence, respond to feedback, and eventually develop evidence-based recommendations.
+  </p>
+<div class="capstone-year-path">
+<div class="capstone-step">
+<span class="step-number">01</span>
+<div>
+<span class="step-label">Milestone 1</span>
+<h4>Define &amp; Explore the Problem</h4>
+<p>
+          We begin by identifying and refining a wicked problem and understanding why it matters.
+          Our first major deliverables are an executive summary, a project plan, and an environmental
+          scan. The environmental scan helps us build the broader picture by looking across areas such
+          as relevant interest-holders, social and environmental factors, physiology, epidemiology,
+          pharmacology, and patient experience where relevant.
+        </p>
+</div>
+</div>
+<div class="capstone-connector"></div>
+<div class="capstone-step">
+<span class="step-number">02</span>
+<div>
+<span class="step-label">Milestone 2</span>
+<h4>Review &amp; Synthesize the Evidence</h4>
+<p>
+          The second milestone builds directly from the environmental scan. We continue refining the
+          problem, develop a structured search strategy, and conduct a systematic review across
+          relevant databases and disciplines. The goal is to move from understanding the wider system
+          to carefully evaluating what the research evidence actually shows.
+        </p>
+</div>
+</div>
+<div class="capstone-connector"></div>
+<div class="capstone-step">
+<span class="step-number">03</span>
+<div>
+<span class="step-label">Final Capstone</span>
+<h4>Turn the Evidence into Recommendations</h4>
+<p>
+          In the final stage, we bring together the environmental scan, systematic review, feedback,
+          and learning from throughout the program. Our team develops a final report with
+          recommendations for practice and future research, then communicates the project through a
+          formal Capstone presentation and question-and-answer period.
+        </p>
+</div>
+</div>
+</div>
+</div><div class="team-strip">
+<span class="pill">Michael Yoshida</span>
+<span class="pill">Megan Andrea McCormick</span>
+<span class="pill">Lakshan Sivathasan</span>
+<span class="pill">Geethanjali Katrakuti Sridhar</span>
+</div>
+<div class="stat-band">
+<div class="cell"><div class="big">↑60%</div><p>Increase in youth-onset Type 2 diabetes incidence in Canada between 2006–2008 and 2017–2019 (Patel et al., 2023)</p></div>
+<div class="cell"><div class="big">80%</div><p>Of U.S. youth with Type 2 diabetes belong to racial or ethnic minority populations (Butler, 2017)</p></div>
+<div class="cell"><div class="big">11</div><p>Countries represented in our systematic review.</p></div>
+</div>
+<div class="card cap-section">
+<h3 class="mini-h" style="font-size:14px;">The Problem</h3>
+<p>A child arrives in the emergency room with extreme hunger, unexplained fatigue, and dangerously high blood sugar, and receives a diagnosis of Type 2 diabetes, a variant that historically affected mostly older adults. Canada has one of the highest prevalences of youth-onset Type 2 diabetes (T2D) in the world, and the problem disproportionately affects certain demographics, presenting a social determinant of health crisis rather than a purely clinical one.</p>
+</div>
+<div class="card cap-section" style="margin-top:16px;">
+<h3 class="mini-h" style="font-size:14px;">The Science</h3>
+<p>Type 2 diabetes is characterized by pancreatic beta-cell dysfunction and insulin resistance leading to insulin deficiency, driven by factors such as genetics, physical inactivity, and chronic stress.</p>
+<div class="compare">
+<div class="box"><h5>Type 1 Diabetes</h5><p>An autoimmune condition in which the immune system destroys insulin-producing beta cells. Typically the form associated with children and adolescents.</p></div>
+<div class="box"><h5>Type 2 Diabetes</h5><p>Traditionally an adult-onset condition, now rising sharply in children, rates are projected to quadruple by 2050 in the US and globally, alongside rising childhood obesity.</p></div>
+</div>
+</div>
+<div class="card cap-section" style="margin-top:16px;">
+<h3 class="mini-h" style="font-size:14px;">Stakeholders</h3>
+<p>Every disease has a patient, but pediatric T2D reaches far beyond the child at its center.</p>
+<div class="stakeholder-grid">
+<div class="sh"><div class="num-badge outline">1</div><div><b>Child &amp; Family</b><span>Daily blood sugar checks, medication, and the financial burden of monitors, prescriptions, and specialized food</span></div></div>
+<div class="sh"><div class="num-badge outline">2</div><div><b>Healthcare System</b><span>Hospitals absorb major costs treating complications; providers work on the front lines</span></div></div>
+<div class="sh"><div class="num-badge outline">3</div><div><b>Food Industry</b><span>Conflicting interests, where cheap processed foods outsell healthy options</span></div></div>
+<div class="sh"><div class="num-badge outline">4</div><div><b>Government &amp; Policymakers</b><span>Set the laws and funding that determine what care families can access</span></div></div>
+<div class="sh"><div class="num-badge outline">5</div><div><b>Pharmaceutical Companies</b><span>Supply the devices families depend on, while profiting from them</span></div></div>
+</div>
+</div>
+<div class="card cap-section" style="margin-top:16px;">
+<h3 class="mini-h" style="font-size:14px;">Why It Resists Solutions</h3>
+<p>Biology, healthcare access, food scarcity, socioeconomic status, and cultural difference all influence one another, so single-lever fixes like medication alone or lifestyle change alone don't address the broader system. Pediatric T2D is not racially uniform, and an intervention effective in one population may fail in another if it ignores systemic, historical, and cultural barriers.</p>
+<p>Treatment adherence tracks this complexity closely: a single added barrier is associated with a more than 50% drop in adherence, worsening further with each additional barrier or major stressor, and these treatment regimes typically start early and last a lifetime, straining both families and already-stretched healthcare budgets.</p>
+</div>
+<div class="card cap-section" style="margin-top:16px;">
+<h3 class="mini-h" style="font-size:14px;">Why We're Exploring It</h3>
+<p>Given the scale, the disproportionate impact on Indigenous and minority youth, and the absence of any single clear solution, youth-onset Type 2 diabetes stands as a genuine wicked problem, and the reason our team chose it as the focus of our capstone project.</p>
+</div>
+<h3 class="mini-h" style="margin-top:30px">Our completed milestones</h3><div class="card cap-section" style="margin-top:16px"><div class="section-kicker">August 28, 2026</div><h3>Milestone 1: Environmental Scan</h3><p>Our environmental scan, <em>Burden Beyond Diagnosis</em>, examined the biological characteristics of youth-onset Type 2 diabetes alongside the social, economic, environmental and systemic conditions that shape its management. We explored how the disease progresses in young people, the limitations of available treatments, and the roles of families, clinicians, communities, the food industry and government. This helped us define a more focused research question for the next milestone.</p><div class="artifact-carousel"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="milestone-1 page 1" loading="lazy" src="research-assets-milestone-1-01.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="milestone-1 page 2" loading="lazy" src="research-assets-milestone-1-02.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="milestone-1 page 3" loading="lazy" src="research-assets-milestone-1-03.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 4</div><img alt="milestone-1 page 4" loading="lazy" src="research-assets-milestone-1-04.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 5</div><img alt="milestone-1 page 5" loading="lazy" src="research-assets-milestone-1-05.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 6</div><img alt="milestone-1 page 6" loading="lazy" src="research-assets-milestone-1-06.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 7</div><img alt="milestone-1 page 7" loading="lazy" src="research-assets-milestone-1-07.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 8</div><img alt="milestone-1 page 8" loading="lazy" src="research-assets-milestone-1-08.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 9</div><img alt="milestone-1 page 9" loading="lazy" src="research-assets-milestone-1-09.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 10</div><img alt="milestone-1 page 10" loading="lazy" src="research-assets-milestone-1-10.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 11</div><img alt="milestone-1 page 11" loading="lazy" src="research-assets-milestone-1-11.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 12</div><img alt="milestone-1 page 12" loading="lazy" src="research-assets-milestone-1-12.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 13</div><img alt="milestone-1 page 13" loading="lazy" src="research-assets-milestone-1-13.jpg"/></div><div class="carousel-controls"><button aria-label="Previous page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 13</span><button aria-label="Next page" class="carousel-btn next" type="button">›</button></div></div><div class="artifact-reflection"><h4>What I learned</h4><p>This milestone helped me see why understanding the biology of a disease is only one part of addressing it. A family may know what is recommended but still face barriers involving food costs, transportation, time and access to care. Mapping the different interest-holders helped me recognize that these barriers are interconnected and that a solution needs to account for the circumstances in which families actually manage diabetes.</p></div></div><div class="card cap-section" style="margin-top:16px"><div class="section-kicker">November 20, 2026</div><h3>Milestone 2: Systematic Review</h3><p>Our systematic narrative review, <em>Managing Type 2 Diabetes: It’s Not That Simple</em>, built on the environmental scan. We searched four databases, retrieved 1,743 records and used a structured screening and extraction process. We organized the evidence into four themes: clinical course, treatment durability, everyday management, and access to care and continuity of follow-up. Across these themes, early improvements were often difficult to sustain, and barriers to treatment and follow-up extended beyond individual adherence.</p><div class="artifact-carousel"><div class="artifact-page artifact-slide active"><div class="artifact-page-label">Page 1</div><img alt="milestone-2 page 1" loading="lazy" src="research-assets-milestone-2-01.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 2</div><img alt="milestone-2 page 2" loading="lazy" src="research-assets-milestone-2-02.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 3</div><img alt="milestone-2 page 3" loading="lazy" src="research-assets-milestone-2-03.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 4</div><img alt="milestone-2 page 4" loading="lazy" src="research-assets-milestone-2-04.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 5</div><img alt="milestone-2 page 5" loading="lazy" src="research-assets-milestone-2-05.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 6</div><img alt="milestone-2 page 6" loading="lazy" src="research-assets-milestone-2-06.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 7</div><img alt="milestone-2 page 7" loading="lazy" src="research-assets-milestone-2-07.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 8</div><img alt="milestone-2 page 8" loading="lazy" src="research-assets-milestone-2-08.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 9</div><img alt="milestone-2 page 9" loading="lazy" src="research-assets-milestone-2-09.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 10</div><img alt="milestone-2 page 10" loading="lazy" src="research-assets-milestone-2-10.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 11</div><img alt="milestone-2 page 11" loading="lazy" src="research-assets-milestone-2-11.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 12</div><img alt="milestone-2 page 12" loading="lazy" src="research-assets-milestone-2-12.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 13</div><img alt="milestone-2 page 13" loading="lazy" src="research-assets-milestone-2-13.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 14</div><img alt="milestone-2 page 14" loading="lazy" src="research-assets-milestone-2-14.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 15</div><img alt="milestone-2 page 15" loading="lazy" src="research-assets-milestone-2-15.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 16</div><img alt="milestone-2 page 16" loading="lazy" src="research-assets-milestone-2-16.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 17</div><img alt="milestone-2 page 17" loading="lazy" src="research-assets-milestone-2-17.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 18</div><img alt="milestone-2 page 18" loading="lazy" src="research-assets-milestone-2-18.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 19</div><img alt="milestone-2 page 19" loading="lazy" src="research-assets-milestone-2-19.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 20</div><img alt="milestone-2 page 20" loading="lazy" src="research-assets-milestone-2-20.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 21</div><img alt="milestone-2 page 21" loading="lazy" src="research-assets-milestone-2-21.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 22</div><img alt="milestone-2 page 22" loading="lazy" src="research-assets-milestone-2-22.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 23</div><img alt="milestone-2 page 23" loading="lazy" src="research-assets-milestone-2-23.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 24</div><img alt="milestone-2 page 24" loading="lazy" src="research-assets-milestone-2-24.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 25</div><img alt="milestone-2 page 25" loading="lazy" src="research-assets-milestone-2-25.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 26</div><img alt="milestone-2 page 26" loading="lazy" src="research-assets-milestone-2-26.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 27</div><img alt="milestone-2 page 27" loading="lazy" src="research-assets-milestone-2-27.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 28</div><img alt="milestone-2 page 28" loading="lazy" src="research-assets-milestone-2-28.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 29</div><img alt="milestone-2 page 29" loading="lazy" src="research-assets-milestone-2-29.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 30</div><img alt="milestone-2 page 30" loading="lazy" src="research-assets-milestone-2-30.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 31</div><img alt="milestone-2 page 31" loading="lazy" src="research-assets-milestone-2-31.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 32</div><img alt="milestone-2 page 32" loading="lazy" src="research-assets-milestone-2-32.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 33</div><img alt="milestone-2 page 33" loading="lazy" src="research-assets-milestone-2-33.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 34</div><img alt="milestone-2 page 34" loading="lazy" src="research-assets-milestone-2-34.jpg"/></div><div class="artifact-page artifact-slide"><div class="artifact-page-label">Page 35</div><img alt="milestone-2 page 35" loading="lazy" src="research-assets-milestone-2-35.jpg"/></div><div class="carousel-controls"><button aria-label="Previous page" class="carousel-btn prev" type="button">‹</button><span class="carousel-counter">1 / 35</span><button aria-label="Next page" class="carousel-btn next" type="button">›</button></div></div><div class="artifact-reflection"><h4>What I learned</h4><p>This milestone taught me how to move from a broad understanding of a problem to a structured evaluation of the evidence. Bringing together studies with different designs and populations challenged me to identify common patterns without treating associations as proof of causation. It also reinforced that recommendations need to reflect the limitations of the evidence and the resources available to different communities. Our next step is to explore realistic solutions that can be adapted to different populations and settings.</p></div></div></section>
+</main>
+<footer>
+<span>Schulich School of Medicine &amp; Dentistry · Western University</span>
+<span>MSc Medical Sciences · Class of 2027</span>
+</footer>
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const views = document.querySelectorAll('.view');
+
+  function goTo(name){
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.view === name));
+    views.forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => goTo(t.dataset.view)));
+  document.querySelectorAll('.work-card, .view-all').forEach(c => c.addEventListener('click', () => goTo(c.dataset.goto)));
+
+  document.querySelectorAll('.course-head').forEach(h => {
+    h.addEventListener('click', () => h.closest('.course-card').classList.toggle('open'));
+  });
+
+  document.querySelectorAll('.term-tabs').forEach(group => {
+    const scope = group.parentElement;
+    group.querySelectorAll('.term-tab').forEach(t => t.addEventListener('click', () => {
+      group.querySelectorAll('.term-tab').forEach(x => x.classList.toggle('active', x === t));
+      const prefix = scope.id === 'view-seminars' ? 'seminar-term-' : 'term-';
+      scope.querySelectorAll(':scope > .term-view').forEach(v => v.classList.toggle('active', v.id === prefix + t.dataset.term));
+    }));
+  });
+
+  const subtabs = document.querySelectorAll('.subtab');
+  subtabs.forEach(s => s.addEventListener('click', () => {
+    subtabs.forEach(x => x.classList.toggle('active', x === s));
+    document.querySelectorAll('#view-rotations .subview').forEach(v => v.classList.toggle('active', v.id === 'sub-' + s.dataset.sub));
+  }));
+</script>
+<script>
+document.querySelectorAll('.artifact-carousel').forEach(carousel => {
+  const slides = Array.from(carousel.querySelectorAll('.artifact-slide'));
+  const prev = carousel.querySelector('.carousel-btn.prev');
+  const next = carousel.querySelector('.carousel-btn.next');
+  const counter = carousel.querySelector('.carousel-counter');
+  if (!slides.length || !prev || !next || !counter) return;
+
+  let index = 0;
+
+  function showSlide(newIndex){
+    index = (newIndex + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+    counter.textContent = `${index + 1} / ${slides.length}`;
+  }
+
+  prev.addEventListener('click', () => showSlide(index - 1));
+  next.addEventListener('click', () => showSlide(index + 1));
+});
+</script></body>
+</html>
